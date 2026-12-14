@@ -40,39 +40,73 @@ proposed through `nfdi4health/datashield-function-ideas`, not planned here.
 
 Cross items out when done instead of deleting them.
 
-### 1. R CMD check green on `dev`
+### 1. ~~R CMD check green on `dev`~~ (done 2026-12-14)
 
-- `DESCRIPTION`: `Authors@R` with names and roles instead of the
-  e-mail-only `Author` / `Maintainer`.
-- `DESCRIPTION`: remove the `DescTools(<= 0.99.50)` pin and the `Remotes`
-  line (dsBase is on CRAN).
-- The package does not install with MatrixExtra 0.1.15: `crossprod` and
-  `tcrossprod` are no longer exported there (use `Matrix::`).
-- `R/int.bootResuHDCI.R`: `parallel::makeCluster()` is never stopped, so
-  each call leaves worker processes behind.
-- SummarizedExperiment comes from Bioconductor: make sure the check
-  installs it.
-- **Objects by name** (`eval(parse(text = x))`, 4 uses in 3 files): replace with a small
-  internal helper that does what dsBase 7.0's `.loadServersideObject()`
-  does (`get()` in the calling environment, a clear error when the object
-  is missing or NULL, `"D$var"` split on `$` and the column taken with
-  `[[`). That helper is internal to dsBase, so the package needs its own
-  copy. Background: dsBase's `v7.0-dev` went from 225 to 65 uses this way
-  (scan of 2026-12-14); a bare `get()` fails on `"D$var"`.
-- Only one test file: the test bot or new tests should cover the
-  disclosure checks.
+- ~~`DESCRIPTION`: `Authors@R`~~: the maintainer only (`aut`, `cre`;
+  decided 2026-12-14). The authors of the IFAA package, from which the
+  `int.*` functions are adapted, are credited in the documentation of
+  those functions and in the README, not in `Authors@R` (maintainer's
+  decision).
+- ~~`DESCRIPTION`: the `DescTools` pin and `Remotes` removed~~; `dplyr`
+  and `tidyr` too (no longer used).
+- ~~MatrixExtra 0.1.15~~: `crossprod` / `tcrossprod` come from `Matrix`,
+  as in the current IFAA package.
+- ~~`R/int.bootResuHDCI.R`: worker processes~~: a cluster is only started
+  for a parallel run and always stopped (the functions always run
+  sequentially, so none is started; a test counts the connections).
+- ~~SummarizedExperiment from Bioconductor~~: the check installs it (and
+  IFAA, in `Suggests` for the tests).
+- ~~**Objects by name**~~: every `eval(parse(text = x))` is replaced by
+  `int.loadServersideObject()` (`R/int.loadServersideObject.R`), which
+  does what dsBase 7.0's internal `.loadServersideObject()` does, plus a
+  check of the permitted classes. **Use it for every object a function
+  receives by name; never `eval(parse())`.** Internal functions are named
+  `int....()`, one function per file.
+- ~~Tests~~: all four exported functions, the disclosure checks and the
+  loader. `microbiomeMZILNDS` is compared with `IFAA::MZILN`; the pooled
+  cross products of two studies with the estimates on the combined data.
+- **`microbiomeMZILNDS` built** (maintainer's decision, 2026-12-14): the
+  server-side function of `ds.microbiomeMZILN(type = "split")`, which the
+  client called but which did not exist. `microbiomeMZILNPooledDS` and it
+  share `int.mzilnRun()`; `int.mzilnEstimates()` turns the cross products
+  into estimates; `int.disclosureCheckModel()` holds the checks of the
+  model size (`nfilter.glm`) and of binary covariates.
+
+### Open questions (maintainer's decision, found 2026-12-14)
+
+- **Licence:** the IFAA package (1.16.0) states `License: GPL-2`, this
+  package `GPL-3`, and the `int.*` functions are adapted from IFAA. Code
+  under GPL-2 only cannot simply be passed on under GPL-3. To clarify
+  before the release: this package under GPL-2 as well, or the IFAA
+  authors' agreement.
+- ~~**The pooled functions made only the first disclosure check**~~
+  (`nfilter.tab` values per variable). Since 2026-12-14 (maintainer's
+  decision) `microbiomeMZILNPooledDS` and `microbiomeIFAAPooledDS` also
+  check the model size and binary covariates
+  (`int.disclosureCheckModel()`), like `microbiomeMZILNDS`: their cross
+  products give the estimates on the client. **Every analysis function
+  makes both checks; a new one must too.** Analyses with (nearly) as many
+  parameters as samples in a study no longer run.
+- **The pooled result carries more than the client needs:** the number of
+  samples (`nSub`, `qualifyData`) and the random number seeds (attribute
+  `rng`).
+- ~~**Many taxa:**~~ the regressions are split into partitions of taxa
+  (above about 200 / (covariates + 1) taxa). `microbiomeMZILNDS` puts them
+  together; the client's pooled calculation read only the first partition
+  (fixed in the client package, 2026-12-14: it combines partitions and
+  runs).
+- **`paraJobs` has no effect:** `sequentialRun` is fixed to `TRUE` in the
+  server functions.
 
 ### 2. Release 2.0.0
 
 - The breaking pull request: rename the package to `dsBiomarker`
-  (`DESCRIPTION`, `NAMESPACE`, `.Rproj`, README, tests), and decide about
-  the IFAA function (see below), and set `dry-run: false` in
+  (`DESCRIPTION`, `NAMESPACE`, `.Rproj`, README, tests), and set `dry-run: false` in
   `release-publish.yml`. Ask the maintainer before it (breaking).
-- **IFAA (proposed, not confirmed by the maintainer):** drop `microbiomeIFAAPooledDS`.
-  The DataSHIELD copy lacks IFAA's phase 1 (the automatic choice of
-  reference taxa), which is what set it apart from MZILN. MZILN stays: in
-  a simulation of 2026-12 it matched `IFAA::MZILN` and had a lower error than a
-  per-taxon `lm()` on log-ratios once many taxa are zero.
+- **IFAA stays** (maintainer's decision, 2026-12-14; dropping
+  `microbiomeIFAAPooledDS` had been proposed). The DataSHIELD copy lacks
+  IFAA's phase 1 (the automatic choice of reference taxa): the reference
+  taxa must be given.
 - The server package is released before the client package.
 - Afterwards the repository is renamed to `dsBiomarker` (maintainer), and
   the README (badges, install lines) and the `server:` / owner references

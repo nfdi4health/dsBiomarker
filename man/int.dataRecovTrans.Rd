@@ -2,7 +2,7 @@
 % Please edit documentation in R/int.dataRecovTrans.R
 \name{int.dataRecovTrans}
 \alias{int.dataRecovTrans}
-\title{Computes the association of microbiome data with covariates}
+\title{Transforms the data of one partition of the taxa into the design matrix and outcome of the regression}
 \usage{
 int.dataRecovTrans(
   data,
@@ -16,25 +16,29 @@ int.dataRecovTrans(
 )
 }
 \arguments{
-\item{data}{Needs update}
+\item{data}{the analysis data as prepared by \code{int.metaData}: one row per sample, the taxa and the covariates under their internal names}
 
-\item{ref}{Needs update}
+\item{ref}{the internal name of the reference taxon}
 
-\item{Mprefix}{Needs update}
+\item{Mprefix}{the prefix of the internal names of the taxa}
 
-\item{covsPrefix}{Needs update}
+\item{covsPrefix}{the prefix of the internal names of the covariates}
 
-\item{binPredInd}{Needs update}
+\item{binPredInd}{the positions of the binary covariates among the covariates}
 
-\item{contCovStd}{Needs update}
+\item{contCovStd}{a logical; if TRUE the continuous covariates are standardized}
 
-\item{xOnly}{Needs update}
+\item{xOnly}{a logical; if TRUE only the design matrix is returned}
 
-\item{yOnly}{Needs update}
+\item{yOnly}{a logical; if TRUE only the outcome vector is returned}
+}
+\value{
+a list with the design matrix (\code{xTildalong}), the outcome (\code{UtildaLong}) and the internal names of the taxa
 }
 \description{
-This function calls a custom version of the native R function IFAA from the IFAA package.
+Internal function of \code{int.bootResuHDCI}: stacks the transformed log-ratios of all samples (the outcome) and the matching covariates (a sparse design matrix).
 }
 \details{
-internal function for microbiomeIFAAPooledDS and microbiomeMZILNPooled functions.
+Adapted from the function \code{dataRecovTrans} of the IFAA package by Quran Wu and Zhigang Li
+(\doi{10.18129/B9.bioc.IFAA}).
 }

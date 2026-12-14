@@ -2,22 +2,26 @@
 % Please edit documentation in R/int.lm_sparse.R
 \name{int.lm_sparse}
 \alias{int.lm_sparse}
-\title{Computes the association of microbiome data with covariates}
+\title{Computes the cross products of a linear regression with a sparse design matrix}
 \usage{
 int.lm_sparse(x, y, intercept = FALSE, tol = 1e-07)
 }
 \arguments{
-\item{x}{Needs update}
+\item{x}{the design matrix}
 
-\item{y}{Needs update}
+\item{y}{the outcome vector}
 
-\item{intercept}{Needs update}
+\item{intercept}{a logical; if TRUE an intercept is added}
 
-\item{tol}{Needs update}
+\item{tol}{the tolerance for finding linearly dependent columns}
+}
+\value{
+a list of eight elements: the cross products X'X, X'y and y'y, the number of columns of the design matrix, the residual degrees of freedom, the columns that are kept (linearly independent), the column names and whether an intercept was added
 }
 \description{
-This function calls a custom version of the native R function IFAA from the IFAA package.
+Internal function of \code{int.bootResuHDCI}: prepares a linear regression without disclosing the data.
 }
 \details{
-internal function for microbiomeIFAAPooledDS and microbiomeMZILNPooled functions.
+Adapted from the function \code{lm_sparse} of the IFAA package by Quran Wu and Zhigang Li
+(\doi{10.18129/B9.bioc.IFAA}). Unlike the original, it returns the cross products instead of the estimates: these can be summed across studies for a pooled analysis.
 }

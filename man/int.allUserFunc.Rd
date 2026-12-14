@@ -2,13 +2,17 @@
 % Please edit documentation in R/int.allUserFunc.R
 \name{int.allUserFunc}
 \alias{int.allUserFunc}
-\title{Computes the association of microbiome data with covariates}
+\title{Names the internal functions a parallel run needs}
 \usage{
 int.allUserFunc()
 }
+\value{
+a character vector of function names
+}
 \description{
-This function calls a custom version of the native R function IFAA from the IFAA package.
+Internal function of the analysis functions: the names of the functions that are exported to the worker processes of a parallel run.
 }
 \details{
-internal function for microbiomeIFAAPooledDS and microbiomeMZILNPooled functions.
+Adapted from the function \code{allUserFunc} of the IFAA package by Quran Wu and Zhigang Li
+(\doi{10.18129/B9.bioc.IFAA}).
 }

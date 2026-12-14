@@ -14,8 +14,8 @@
 
 summarizedExperimentDS <- function(microbiomeData, covariateData){
 
-  microbiomeData <- eval(parse(text=microbiomeData), envir = parent.frame())
-  covariateData <- eval(parse(text=covariateData), envir = parent.frame())
+  microbiomeData <- int.loadServersideObject(microbiomeData, permitted.classes = c("data.frame", "matrix"), env = parent.frame())
+  covariateData <- int.loadServersideObject(covariateData, permitted.classes = c("data.frame", "matrix"), env = parent.frame())
 
 
   # Computes the summarizedExperiment object

@@ -1,24 +1,23 @@
 #'
-#' @title Computes the association of microbiome data with covariates
-#' @description This function calls a custom version of the native R function IFAA from the IFAA package.
-#' @details internal function for microbiomeIFAAPooledDS and microbiomeMZILNPooled functions.
-#' @param MicrobData Needs update
-#' @param CovData Needs update
-#' @param linkIDname Needs update
-#' @param sampleIDname Needs update
-#' @param testCov Needs update
-#' @param ctrlCov Needs update
-#' @param testMany Needs update
-#' @param ctrlMany Needs update
-#' @param MZILN Needs update
-#' @param taxDropThresh Needs update
-#' @param standardize Needs update
+#' @title Prepares the microbiome and covariate data for the analysis
+#' @description Internal function of the analysis functions: joins the microbiome data and the covariates by the sample ID, removes samples with missing covariates and taxa with too few reads, and gives taxa and covariates their internal names.
+#' @details Adapted from the function \code{metaData} of the IFAA package by Quran Wu and Zhigang Li
+#' (\doi{10.18129/B9.bioc.IFAA}).
+#' @param MicrobData a data frame with one row per sample: the reads of the taxa and the sample ID
+#' @param CovData a data frame with one row per sample: the covariates and the sample ID
+#' @param linkIDname the name of the sample ID variable in both data frames
+#' @param sampleIDname the name of a further sample ID variable, which is not used as a covariate
+#' @param testCov the names of the covariates of interest
+#' @param ctrlCov the names of the covariates that are adjusted for
+#' @param testMany a logical; if TRUE and \code{testCov} is NULL, all covariates are of interest
+#' @param ctrlMany a logical; if TRUE and \code{ctrlCov} is NULL, all covariates but those of interest are adjusted for
+#' @param MZILN a logical; not used any more, kept from the IFAA package
+#' @param taxDropThresh the number of non-zero sequencing reads at or below which a taxon is dropped
+#' @param standardize a logical; if TRUE the covariates are standardized
+#' @return a list with the analysis data (\code{data}), the names and internal names of the taxa and covariates, the covariates of interest and the positions of the binary covariates
 #' @importFrom stats sd
 #' @importFrom stats na.omit
 #'
-
-
-
 
 int.metaData <- function(MicrobData,
                      CovData,

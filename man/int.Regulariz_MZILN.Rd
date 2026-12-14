@@ -2,7 +2,7 @@
 % Please edit documentation in R/int.Regulariz_MZILN.R
 \name{int.Regulariz_MZILN}
 \alias{int.Regulariz_MZILN}
-\title{Needs editing}
+\title{Runs the regressions of the multivariate zero-inflated logistic normal model for the given reference taxa}
 \usage{
 int.Regulariz_MZILN(
   data,
@@ -28,49 +28,53 @@ int.Regulariz_MZILN(
 )
 }
 \arguments{
-\item{data}{Needs update}
+\item{data}{the analysis data as prepared by \code{int.metaData}: one row per sample, the taxa and the covariates under their internal names}
 
-\item{nRef}{Needs update}
+\item{nRef}{the number of reference taxa}
 
-\item{sub_taxa}{Needs update}
+\item{sub_taxa}{the names of the taxa of interest, or "all"}
 
-\item{testCovInd}{Needs update}
+\item{testCovInd}{the positions of the covariates of interest among the covariates}
 
-\item{testCovInOrder}{Needs update}
+\item{testCovInOrder}{the names of the covariates of interest, in the order of the data}
 
-\item{testCovInNewNam}{Needs update}
+\item{testCovInNewNam}{the internal names of the covariates of interest}
 
-\item{microbName}{Needs update}
+\item{microbName}{the names of the taxa}
 
-\item{refTaxa}{Needs update}
+\item{refTaxa}{the internal names of the reference taxa}
 
-\item{adjust_method}{Needs update}
+\item{adjust_method}{the method for the p value adjustment}
 
-\item{paraJobs}{Needs update}
+\item{paraJobs}{the number of parallel jobs, used only if \code{sequentialRun} is FALSE; NULL for the number of cores minus two}
 
-\item{binaryInd}{Needs update}
+\item{binaryInd}{the positions of the binary covariates among the covariates}
 
-\item{binaryInd_test}{Needs update}
+\item{binaryInd_test}{the positions of the binary covariates among the covariates of interest}
 
-\item{covsPrefix}{Needs update}
+\item{covsPrefix}{the prefix of the internal names of the covariates}
 
-\item{Mprefix}{Needs update}
+\item{Mprefix}{the prefix of the internal names of the taxa}
 
-\item{fdrRate}{Needs update}
+\item{fdrRate}{the false discovery rate}
 
-\item{sequentialRun}{Needs update}
+\item{sequentialRun}{a logical; if TRUE the regressions run one after another and no worker processes are started}
 
-\item{allFunc}{Needs update}
+\item{allFunc}{the names of the internal functions the worker processes of a parallel run need}
 
-\item{phase1_taxon_num}{Needs update}
+\item{phase1_taxon_num}{not used; kept from the IFAA package}
 
-\item{trans_x_col}{Needs update}
+\item{trans_x_col}{the number of columns of the design matrix aimed at per partition of the taxa}
 
-\item{spar_cutoff}{Needs update}
+\item{spar_cutoff}{with sparse data the partitions get more taxa: at least this number divided by the share of non-zero values in a typical sample}
+}
+\value{
+a list with, per reference taxon, the cross products of the regressions (\code{estiList}), the number of samples and the number of taxa
 }
 \description{
-Needs editing
+Internal function of \code{int.mzilnRun}: finds the pairs of taxa and binary covariates whose association cannot be identified, partitions the taxa and runs the regressions for every reference taxon.
 }
 \details{
-Needs editing
+Adapted from the function \code{Regulariz_MZILN} of the IFAA package by Quran Wu and Zhigang Li
+(\doi{10.18129/B9.bioc.IFAA}).
 }

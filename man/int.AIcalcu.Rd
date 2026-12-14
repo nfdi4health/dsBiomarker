@@ -2,26 +2,30 @@
 % Please edit documentation in R/int.AIcalcu.R
 \name{int.AIcalcu}
 \alias{int.AIcalcu}
-\title{Computes the association of microbiome data with covariates}
+\title{Prepares the log-ratios of the taxa and their covariance structure for one reference taxon}
 \usage{
 int.AIcalcu(data, ref, Mprefix, covsPrefix, binPredInd, contCovStd = FALSE)
 }
 \arguments{
-\item{data}{Needs updating}
+\item{data}{the analysis data as prepared by \code{int.metaData}: one row per sample, the taxa and the covariates under their internal names}
 
-\item{ref}{Needs updating}
+\item{ref}{the internal name of the reference taxon}
 
-\item{Mprefix}{Needs updating}
+\item{Mprefix}{the prefix of the internal names of the taxa}
 
-\item{covsPrefix}{Needs updating}
+\item{covsPrefix}{the prefix of the internal names of the covariates}
 
-\item{binPredInd}{Needs updating}
+\item{binPredInd}{the positions of the binary covariates among the covariates}
 
-\item{contCovStd}{Needs updating}
+\item{contCovStd}{a logical; if TRUE the continuous covariates are standardized}
+}
+\value{
+a list with the covariate data, the log-ratios per sample, the transformation matrices and the dimensions of the data
 }
 \description{
-This function calls a custom version of the native R function IFAA from the IFAA package.
+Internal function of \code{int.dataRecovTrans}: for every sample, takes the taxa that are not zero, forms their log-ratios and the matrices needed to transform the regression.
 }
 \details{
-internal function for microbiomeIFAAPooledDS and microbiomeMZILNPooled functions.
+Adapted from the function \code{AIcalcu} of the IFAA package by Quran Wu and Zhigang Li
+(\doi{10.18129/B9.bioc.IFAA}).
 }

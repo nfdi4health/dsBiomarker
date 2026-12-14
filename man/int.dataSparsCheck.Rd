@@ -2,18 +2,22 @@
 % Please edit documentation in R/int.dataSparsCheck.R
 \name{int.dataSparsCheck}
 \alias{int.dataSparsCheck}
-\title{Computes the association of microbiome data with covariates}
+\title{Reports how sparse the microbiome data is}
 \usage{
 int.dataSparsCheck(data, Mprefix)
 }
 \arguments{
-\item{data}{Needs update}
+\item{data}{the analysis data as prepared by \code{int.metaData}: one row per sample, the taxa and the covariates under their internal names}
 
-\item{Mprefix}{Needs update}
+\item{Mprefix}{the prefix of the internal names of the taxa}
+}
+\value{
+a list with the number of zero reads and their share in percent
 }
 \description{
-This function calls a custom version of the native R function IFAA from the IFAA package.
+Internal function of \code{int.Regulariz_MZILN} and \code{int.Regulariz_IFAA}: gives messages on the server on the share of zero reads and on taxa and samples without any reads.
 }
 \details{
-internal function for microbiomeIFAAPooledDS and microbiomeMZILNPooled functions.
+Adapted from the function \code{dataSparsCheck} of the IFAA package by Quran Wu and Zhigang Li
+(\doi{10.18129/B9.bioc.IFAA}).
 }

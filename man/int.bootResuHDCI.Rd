@@ -2,7 +2,7 @@
 % Please edit documentation in R/int.bootResuHDCI.R
 \name{int.bootResuHDCI}
 \alias{int.bootResuHDCI}
-\title{Computes the association of microbiome data with covariates}
+\title{Runs the regressions for one reference taxon}
 \usage{
 int.bootResuHDCI(
   data,
@@ -27,47 +27,51 @@ int.bootResuHDCI(
 )
 }
 \arguments{
-\item{data}{Needs update}
+\item{data}{the analysis data as prepared by \code{int.metaData}: one row per sample, the taxa and the covariates under their internal names}
 
-\item{refTaxa}{Needs update}
+\item{refTaxa}{the internal name of the reference taxon}
 
-\item{originRefTaxNam}{Needs update}
+\item{originRefTaxNam}{the name of the reference taxon}
 
-\item{maxDimension}{Needs update}
+\item{maxDimension}{the largest number of cells of a design matrix that is used in one regression; larger data is subsampled}
 
-\item{bootLassoAlpha}{Needs update}
+\item{bootLassoAlpha}{not used; kept from the IFAA package}
 
-\item{binPredInd}{Needs update}
+\item{binPredInd}{the positions of the binary covariates among the covariates}
 
-\item{covsPrefix}{Needs update}
+\item{covsPrefix}{the prefix of the internal names of the covariates}
 
-\item{Mprefix}{Needs update}
+\item{Mprefix}{the prefix of the internal names of the taxa}
 
-\item{allFunc}{Needs update}
+\item{allFunc}{the names of the internal functions the worker processes of a parallel run need}
 
-\item{unbalanceTaxa_ori_name}{Needs update}
+\item{unbalanceTaxa_ori_name}{the names of the taxa in the pairs of taxon and binary covariate whose association cannot be identified}
 
-\item{unbalancePred_ori_name}{Needs update}
+\item{unbalancePred_ori_name}{the names of the covariates in these pairs}
 
-\item{testCovInOrder}{Needs update}
+\item{testCovInOrder}{the names of the covariates of interest, in the order of the data}
 
-\item{adjust_method}{Needs update}
+\item{adjust_method}{the method for the p value adjustment}
 
-\item{sequentialRun}{Needs update}
+\item{sequentialRun}{a logical; if TRUE the regressions run one after another and no worker processes are started}
 
-\item{microbName}{Needs update}
+\item{microbName}{the names of the taxa}
 
-\item{fwerRate}{Needs update}
+\item{fwerRate}{the false discovery rate; passed on with the results}
 
-\item{paraJobs}{Needs update}
+\item{paraJobs}{the number of parallel jobs, used only if \code{sequentialRun} is FALSE; NULL for the number of cores minus two}
 
-\item{taxa_sepname_list_arg}{Needs update}
+\item{taxa_sepname_list_arg}{the partitions of the taxa: a list of vectors of internal names}
 
-\item{subsamp_cut}{Needs update}
+\item{subsamp_cut}{the number of subsamples is divided by this to get the number of runs}
+}
+\value{
+a list with one element per partition of the taxa: per run, the result of \code{int.lm_sparse} followed by what describes the regression (reference taxon, covariates of interest, number of runs, the partitions, number of covariates, the partition's number, the names of the taxa, the pairs that cannot be identified, the false discovery rate)
 }
 \description{
-This function calls a custom version of the native R function IFAA from the IFAA package.
+Internal function of \code{int.Regulariz_MZILN} and \code{int.Regulariz_IFAA}: for every partition of the taxa, transforms the data and runs the regression.
 }
 \details{
-internal function for microbiomeIFAAPooledDS and microbiomeMZILNPooled functions.
+Adapted from the function \code{bootResuHDCI} of the IFAA package by Quran Wu and Zhigang Li
+(\doi{10.18129/B9.bioc.IFAA}). Unlike the original, the regressions return their cross products instead of estimates, so that they can be combined across studies, and no worker processes are started for a sequential run.
 }

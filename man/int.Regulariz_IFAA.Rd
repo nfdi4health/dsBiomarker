@@ -2,7 +2,7 @@
 % Please edit documentation in R/int.Regulariz_IFAA.R
 \name{int.Regulariz_IFAA}
 \alias{int.Regulariz_IFAA}
-\title{Computes the association of microbiome data with covariates}
+\title{Runs the regressions of the IFAA model for the given reference taxa}
 \usage{
 int.Regulariz_IFAA(
   data,
@@ -28,49 +28,53 @@ int.Regulariz_IFAA(
 )
 }
 \arguments{
-\item{data}{Needs update}
+\item{data}{the analysis data as prepared by \code{int.metaData}: one row per sample, the taxa and the covariates under their internal names}
 
-\item{testCovInd}{Needs update}
+\item{testCovInd}{the positions of the covariates of interest among the covariates}
 
-\item{testCovInOrder}{Needs update}
+\item{testCovInOrder}{the names of the covariates of interest, in the order of the data}
 
-\item{testCovInNewNam}{Needs update}
+\item{testCovInNewNam}{the internal names of the covariates of interest}
 
-\item{microbName}{Needs update}
+\item{microbName}{the names of the taxa}
 
-\item{sub_taxa}{Needs update}
+\item{sub_taxa}{the names of the taxa of interest, or "all"}
 
-\item{refTaxa}{Needs update}
+\item{refTaxa}{the names of the reference taxa}
 
-\item{refTaxa_newNam}{Needs update}
+\item{refTaxa_newNam}{the internal names of the reference taxa}
 
-\item{paraJobs}{Needs update}
+\item{paraJobs}{the number of parallel jobs, used only if \code{sequentialRun} is FALSE; NULL for the number of cores minus two}
 
-\item{binaryInd}{Needs update}
+\item{binaryInd}{the positions of the binary covariates among the covariates}
 
-\item{binaryInd_test}{Needs update}
+\item{binaryInd_test}{the positions of the binary covariates among the covariates of interest}
 
-\item{covsPrefix}{Needs update}
+\item{covsPrefix}{the prefix of the internal names of the covariates}
 
-\item{Mprefix}{Needs update}
+\item{Mprefix}{the prefix of the internal names of the taxa}
 
-\item{fwerRate}{Needs update}
+\item{fwerRate}{the false discovery rate; passed on with the results}
 
-\item{allFunc}{Needs update}
+\item{allFunc}{the names of the internal functions the worker processes of a parallel run need}
 
-\item{adjust_method}{Needs update}
+\item{adjust_method}{the method for the p value adjustment}
 
-\item{sequentialRun}{Needs update}
+\item{sequentialRun}{a logical; if TRUE the regressions run one after another and no worker processes are started}
 
-\item{phase1_taxon_num}{Needs update}
+\item{phase1_taxon_num}{not used; kept from the IFAA package}
 
-\item{trans_x_col}{Needs update}
+\item{trans_x_col}{the number of columns of the design matrix aimed at per partition of the taxa}
 
-\item{spar_cutoff}{Needs update}
+\item{spar_cutoff}{with sparse data the partitions get more taxa: at least this number divided by the share of non-zero values in a typical sample}
+}
+\value{
+a list with, per reference taxon, the cross products of the regressions (\code{estiList}), the number of samples and the number of taxa
 }
 \description{
-This function calls a custom version of the native R function IFAA from the IFAA package.
+Internal function of \code{microbiomeIFAAPooledDS}: finds the pairs of taxa and binary covariates whose association cannot be identified, partitions the taxa and runs the regressions for every reference taxon.
 }
 \details{
-internal function for the microbiomeIFAAPooledDS function.
+Adapted from the function \code{Regulariz} of the IFAA package by Quran Wu and Zhigang Li
+(\doi{10.18129/B9.bioc.IFAA}). The first phase of the original, which chooses the reference taxa, is not part of it: the reference taxa are given.
 }
