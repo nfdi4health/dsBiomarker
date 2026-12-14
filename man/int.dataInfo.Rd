@@ -2,7 +2,7 @@
 % Please edit documentation in R/int.dataInfo.R
 \name{int.dataInfo}
 \alias{int.dataInfo}
-\title{Computes the association of microbiome data with covariates}
+\title{Reads the dimensions and variable names of the analysis data}
 \usage{
 int.dataInfo(
   data,
@@ -17,27 +17,31 @@ int.dataInfo(
 )
 }
 \arguments{
-\item{data}{Needs update}
+\item{data}{the analysis data as prepared by \code{int.metaData}: one row per sample, the taxa and the covariates under their internal names}
 
-\item{Mprefix}{Needs update}
+\item{Mprefix}{the prefix of the internal names of the taxa}
 
-\item{covsPrefix}{Needs update}
+\item{covsPrefix}{the prefix of the internal names of the covariates}
 
-\item{qualifyRefTax}{Needs update}
+\item{qualifyRefTax}{a logical; if TRUE the taxa that qualify as reference taxa are looked for, with the following four thresholds}
 
-\item{binPredInd}{Needs update}
+\item{binPredInd}{the positions of the binary covariates among the covariates}
 
-\item{refReadsThresh}{Needs update}
+\item{refReadsThresh}{the share of samples in which a reference taxon must have non-zero reads}
 
-\item{SDThresh}{Needs update}
+\item{SDThresh}{the standard deviation of its non-zero reads a reference taxon must reach}
 
-\item{SDquantilThresh}{Needs update}
+\item{SDquantilThresh}{the quantile of the standard deviations of all taxa a reference taxon must reach}
 
-\item{balanceCut}{Needs update}
+\item{balanceCut}{the share of samples that both values of a binary covariate must have among the samples in which a reference taxon is not zero}
+}
+\value{
+a list with the internal names of the taxa (\code{taxaNames}) and of the covariates (\code{predNames}), their numbers (\code{nTaxa}, \code{nPredics}) and the number of samples (\code{nSub}); with \code{qualifyRefTax} also the taxa that qualify as reference taxa
 }
 \description{
-This function calls a custom version of the native R function IFAA from the IFAA package.
+Internal function of the analysis functions: finds the taxa and the covariates in the analysis data by the prefixes of their internal names.
 }
 \details{
-internal function for microbiomeIFAAPooledDS and microbiomeMZILNPooled functions.
+Adapted from the function \code{dataInfo} of the IFAA package by Quran Wu and Zhigang Li
+(\doi{10.18129/B9.bioc.IFAA}).
 }

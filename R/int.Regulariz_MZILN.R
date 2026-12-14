@@ -1,33 +1,31 @@
 #'
-#' @title Needs editing
-#' @description Needs editing
-#' @details Needs editing
-#' @param data Needs update
-#' @param nRef Needs update
-#' @param sub_taxa Needs update
-#' @param testCovInd Needs update
-#' @param testCovInOrder Needs update
-#' @param testCovInNewNam Needs update
-#' @param microbName Needs update
-#' @param refTaxa Needs update
-#' @param adjust_method Needs update
-#' @param paraJobs Needs update
-#' @param binaryInd Needs update
-#' @param binaryInd_test Needs update
-#' @param covsPrefix Needs update
-#' @param Mprefix Needs update
-#' @param fdrRate Needs update
-#' @param sequentialRun Needs update
-#' @param allFunc Needs update
-#' @param phase1_taxon_num Needs update
-#' @param trans_x_col Needs update
-#' @param spar_cutoff Needs update
+#' @title Runs the regressions of the multivariate zero-inflated logistic normal model for the given reference taxa
+#' @description Internal function of \code{int.mzilnRun}: finds the pairs of taxa and binary covariates whose association cannot be identified, partitions the taxa and runs the regressions for every reference taxon.
+#' @details Adapted from the function \code{Regulariz_MZILN} of the IFAA package by Quran Wu and Zhigang Li
+#' (\doi{10.18129/B9.bioc.IFAA}).
+#' @param data the analysis data as prepared by \code{int.metaData}: one row per sample, the taxa and the covariates under their internal names
+#' @param nRef the number of reference taxa
+#' @param sub_taxa the names of the taxa of interest, or "all"
+#' @param testCovInd the positions of the covariates of interest among the covariates
+#' @param testCovInOrder the names of the covariates of interest, in the order of the data
+#' @param testCovInNewNam the internal names of the covariates of interest
+#' @param microbName the names of the taxa
+#' @param refTaxa the internal names of the reference taxa
+#' @param adjust_method the method for the p value adjustment
+#' @param paraJobs the number of parallel jobs, used only if \code{sequentialRun} is FALSE; NULL for the number of cores minus two
+#' @param binaryInd the positions of the binary covariates among the covariates
+#' @param binaryInd_test the positions of the binary covariates among the covariates of interest
+#' @param covsPrefix the prefix of the internal names of the covariates
+#' @param Mprefix the prefix of the internal names of the taxa
+#' @param fdrRate the false discovery rate
+#' @param sequentialRun a logical; if TRUE the regressions run one after another and no worker processes are started
+#' @param allFunc the names of the internal functions the worker processes of a parallel run need
+#' @param phase1_taxon_num not used; kept from the IFAA package
+#' @param trans_x_col the number of columns of the design matrix aimed at per partition of the taxa
+#' @param spar_cutoff with sparse data the partitions get more taxa: at least this number divided by the share of non-zero values in a typical sample
+#' @return a list with, per reference taxon, the cross products of the regressions (\code{estiList}), the number of samples and the number of taxa
 #' @importFrom stats median
 #'
-
-
-
-
 
 int.Regulariz_MZILN <- function(data,
                                 nRef,

@@ -2,7 +2,7 @@
 % Please edit documentation in R/int.metaData.R
 \name{int.metaData}
 \alias{int.metaData}
-\title{Computes the association of microbiome data with covariates}
+\title{Prepares the microbiome and covariate data for the analysis}
 \usage{
 int.metaData(
   MicrobData,
@@ -19,31 +19,35 @@ int.metaData(
 )
 }
 \arguments{
-\item{MicrobData}{Needs update}
+\item{MicrobData}{a data frame with one row per sample: the reads of the taxa and the sample ID}
 
-\item{CovData}{Needs update}
+\item{CovData}{a data frame with one row per sample: the covariates and the sample ID}
 
-\item{linkIDname}{Needs update}
+\item{linkIDname}{the name of the sample ID variable in both data frames}
 
-\item{sampleIDname}{Needs update}
+\item{sampleIDname}{the name of a further sample ID variable, which is not used as a covariate}
 
-\item{testCov}{Needs update}
+\item{testCov}{the names of the covariates of interest}
 
-\item{ctrlCov}{Needs update}
+\item{ctrlCov}{the names of the covariates that are adjusted for}
 
-\item{testMany}{Needs update}
+\item{testMany}{a logical; if TRUE and \code{testCov} is NULL, all covariates are of interest}
 
-\item{ctrlMany}{Needs update}
+\item{ctrlMany}{a logical; if TRUE and \code{ctrlCov} is NULL, all covariates but those of interest are adjusted for}
 
-\item{MZILN}{Needs update}
+\item{MZILN}{a logical; not used any more, kept from the IFAA package}
 
-\item{taxDropThresh}{Needs update}
+\item{taxDropThresh}{the number of non-zero sequencing reads at or below which a taxon is dropped}
 
-\item{standardize}{Needs update}
+\item{standardize}{a logical; if TRUE the covariates are standardized}
+}
+\value{
+a list with the analysis data (\code{data}), the names and internal names of the taxa and covariates, the covariates of interest and the positions of the binary covariates
 }
 \description{
-This function calls a custom version of the native R function IFAA from the IFAA package.
+Internal function of the analysis functions: joins the microbiome data and the covariates by the sample ID, removes samples with missing covariates and taxa with too few reads, and gives taxa and covariates their internal names.
 }
 \details{
-internal function for microbiomeIFAAPooledDS and microbiomeMZILNPooled functions.
+Adapted from the function \code{metaData} of the IFAA package by Quran Wu and Zhigang Li
+(\doi{10.18129/B9.bioc.IFAA}).
 }

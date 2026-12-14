@@ -1,20 +1,21 @@
 #'
-#' @title Computes the association of microbiome data with covariates
-#' @description This function calls a custom version of the native R function IFAA from the IFAA package.
-#' @details internal function for microbiomeIFAAPooledDS and microbiomeMZILNPooled functions.
-#' @param data Needs update
-#' @param ref Needs update
-#' @param Mprefix Needs update
-#' @param covsPrefix Needs update
-#' @param binPredInd Needs update
-#' @param contCovStd Needs update
-#' @param covsPrefix Needs update
-#' @param xOnly Needs update
-#' @param yOnly Needs update
+#' @title Transforms the data of one partition of the taxa into the design matrix and outcome of the regression
+#' @description Internal function of \code{int.bootResuHDCI}: stacks the transformed log-ratios of all samples (the outcome) and the matching covariates (a sparse design matrix).
+#' @details Adapted from the function \code{dataRecovTrans} of the IFAA package by Quran Wu and Zhigang Li
+#' (\doi{10.18129/B9.bioc.IFAA}).
+#' @param data the analysis data as prepared by \code{int.metaData}: one row per sample, the taxa and the covariates under their internal names
+#' @param ref the internal name of the reference taxon
+#' @param Mprefix the prefix of the internal names of the taxa
+#' @param covsPrefix the prefix of the internal names of the covariates
+#' @param binPredInd the positions of the binary covariates among the covariates
+#' @param contCovStd a logical; if TRUE the continuous covariates are standardized
+#' @param xOnly a logical; if TRUE only the design matrix is returned
+#' @param yOnly a logical; if TRUE only the outcome vector is returned
+#' @return a list with the design matrix (\code{xTildalong}), the outcome (\code{UtildaLong}) and the internal names of the taxa
 #' @importFrom Matrix Diagonal
 #' @importFrom Matrix sparseVector
-#' @importFrom MatrixExtra crossprod
-#' @importFrom MatrixExtra tcrossprod
+#' @importFrom Matrix crossprod
+#' @importFrom Matrix tcrossprod
 #' @importFrom DescTools DoCall
 #' @importFrom MatrixExtra rbind_csr
 #'
@@ -130,7 +131,7 @@ int.dataRecovTrans <- function(data,
       # rm(sVec)
 
       xDataTilda.i <-
-        MatrixExtra::crossprod(omegaRoot[[i]], MatrixExtra::tcrossprod(A[[i]], xInRegres.i.transpos))
+        Matrix::crossprod(omegaRoot[[i]], Matrix::tcrossprod(A[[i]], xInRegres.i.transpos))
       rm(xInRegres.i.transpos)
       xtild[[j]] <- xDataTilda.i
       rm(xDataTilda.i)
@@ -148,7 +149,7 @@ int.dataRecovTrans <- function(data,
   if (yOnly) {
     for (j in seq_len(lengthTwoList)) {
       i <- twoList[j]
-      Utilda.i <- MatrixExtra::crossprod(omegaRoot[[i]], logRatiow[[i]])
+      Utilda.i <- Matrix::crossprod(omegaRoot[[i]], logRatiow[[i]])
       if (j == 1) {
         UtildaLong <- as.numeric(Utilda.i)
       } else {
@@ -195,7 +196,7 @@ int.dataRecovTrans <- function(data,
     # rm(sVec)
 
     xDataTilda.i <-
-      MatrixExtra::crossprod(omegaRoot[[i]], MatrixExtra::tcrossprod(A[[i]], xInRegres.i.transpos))
+      Matrix::crossprod(omegaRoot[[i]], Matrix::tcrossprod(A[[i]], xInRegres.i.transpos))
     rm(xInRegres.i.transpos)
     xtild[[j]] <- xDataTilda.i
 
@@ -208,7 +209,7 @@ int.dataRecovTrans <- function(data,
 
   for (j in seq_len(lengthTwoList)) {
     i <- twoList[j]
-    Utilda.i <- MatrixExtra::crossprod(omegaRoot[[i]], logRatiow[[i]])
+    Utilda.i <- Matrix::crossprod(omegaRoot[[i]], logRatiow[[i]])
     if (j == 1) {
       UtildaLong <- as.numeric(Utilda.i)
     } else {

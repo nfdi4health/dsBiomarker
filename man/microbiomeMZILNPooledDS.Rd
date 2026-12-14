@@ -45,7 +45,8 @@ microbiomeMZILNPooledDS(
 {microbiomeMZILNPooledDS} returns a list consisting of intermediary results, mostly matrix crossproducts, from which estimates will be calculated on the client-side, and some additional information.
 }
 \description{
-This function initiates a custom call of the native R function MZILN from the IFAA package.
+This function initiates a custom call of the native R function MZILN from the IFAA package
+by Quran Wu and Zhigang Li (\doi{10.18129/B9.bioc.IFAA}).
 }
 \details{
 The function computes a model from a SummarizedExperiment object with a given set of

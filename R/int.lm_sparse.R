@@ -1,16 +1,18 @@
 #'
-#' @title Computes the association of microbiome data with covariates
-#' @description This function calls a custom version of the native R function IFAA from the IFAA package.
-#' @details internal function for microbiomeIFAAPooledDS and microbiomeMZILNPooled functions.
-#' @param x Needs update
-#' @param y Needs update
-#' @param intercept Needs update
-#' @param tol Needs update
+#' @title Computes the cross products of a linear regression with a sparse design matrix
+#' @description Internal function of \code{int.bootResuHDCI}: prepares a linear regression without disclosing the data.
+#' @details Adapted from the function \code{lm_sparse} of the IFAA package by Quran Wu and Zhigang Li
+#' (\doi{10.18129/B9.bioc.IFAA}). Unlike the original, it returns the cross products instead of the estimates: these can be summed across studies for a pooled analysis.
+#' @param x the design matrix
+#' @param y the outcome vector
+#' @param intercept a logical; if TRUE an intercept is added
+#' @param tol the tolerance for finding linearly dependent columns
+#' @return a list of eight elements: the cross products X'X, X'y and y'y, the number of columns of the design matrix, the residual degrees of freedom, the columns that are kept (linearly independent), the column names and whether an intercept was added
 #' @importFrom MatrixExtra as.csc.matrix
 #' @importFrom MatrixExtra cbind2
 #' @importFrom Matrix qrR
 #' @importFrom Matrix qr
-#' @importFrom MatrixExtra crossprod
+#' @importFrom Matrix crossprod
 #'
 
 int.lm_sparse <- function(x, y,intercept=FALSE, tol = 1e-07){
@@ -35,9 +37,9 @@ int.lm_sparse <- function(x, y,intercept=FALSE, tol = 1e-07){
 
   xnames <- colnames(x)
 
-  XTX    <- MatrixExtra::crossprod(newX)
-  Xy     <- MatrixExtra::crossprod(newX, y)
-  yy     <- MatrixExtra::crossprod(y)
+  XTX    <- Matrix::crossprod(newX)
+  Xy     <- Matrix::crossprod(newX, y)
+  yy     <- Matrix::crossprod(y)
 
   outcome <- list(XTX, Xy, yy, nvar, dfr, keep, xnames, intercept)
 

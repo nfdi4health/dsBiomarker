@@ -1,26 +1,28 @@
 #'
-#' @title Computes the association of microbiome data with covariates
-#' @description This function calls a custom version of the native R function IFAA from the IFAA package.
-#' @details internal function for microbiomeIFAAPooledDS and microbiomeMZILNPooled functions.
-#' @param data Needs update
-#' @param refTaxa Needs update
-#' @param originRefTaxNam Needs update
-#' @param maxDimension Needs update
-#' @param bootLassoAlpha Needs update
-#' @param binPredInd Needs update
-#' @param covsPrefix Needs update
-#' @param Mprefix Needs update
-#' @param allFunc Needs update
-#' @param unbalanceTaxa_ori_name Needs update
-#' @param unbalancePred_ori_name Needs update
-#' @param testCovInOrder Needs update
-#' @param adjust_method Needs update
-#' @param sequentialRun Needs update
-#' @param microbName Needs update
-#' @param fwerRate Needs update
-#' @param paraJobs Needs update
-#' @param taxa_sepname_list_arg Needs update
-#' @param subsamp_cut Needs update
+#' @title Runs the regressions for one reference taxon
+#' @description Internal function of \code{int.Regulariz_MZILN} and \code{int.Regulariz_IFAA}: for every partition of the taxa, transforms the data and runs the regression.
+#' @details Adapted from the function \code{bootResuHDCI} of the IFAA package by Quran Wu and Zhigang Li
+#' (\doi{10.18129/B9.bioc.IFAA}). Unlike the original, the regressions return their cross products instead of estimates, so that they can be combined across studies, and no worker processes are started for a sequential run.
+#' @param data the analysis data as prepared by \code{int.metaData}: one row per sample, the taxa and the covariates under their internal names
+#' @param refTaxa the internal name of the reference taxon
+#' @param originRefTaxNam the name of the reference taxon
+#' @param maxDimension the largest number of cells of a design matrix that is used in one regression; larger data is subsampled
+#' @param bootLassoAlpha not used; kept from the IFAA package
+#' @param binPredInd the positions of the binary covariates among the covariates
+#' @param covsPrefix the prefix of the internal names of the covariates
+#' @param Mprefix the prefix of the internal names of the taxa
+#' @param allFunc the names of the internal functions the worker processes of a parallel run need
+#' @param unbalanceTaxa_ori_name the names of the taxa in the pairs of taxon and binary covariate whose association cannot be identified
+#' @param unbalancePred_ori_name the names of the covariates in these pairs
+#' @param testCovInOrder the names of the covariates of interest, in the order of the data
+#' @param adjust_method the method for the p value adjustment
+#' @param sequentialRun a logical; if TRUE the regressions run one after another and no worker processes are started
+#' @param microbName the names of the taxa
+#' @param fwerRate the false discovery rate; passed on with the results
+#' @param paraJobs the number of parallel jobs, used only if \code{sequentialRun} is FALSE; NULL for the number of cores minus two
+#' @param taxa_sepname_list_arg the partitions of the taxa: a list of vectors of internal names
+#' @param subsamp_cut the number of subsamples is divided by this to get the number of runs
+#' @return a list with one element per partition of the taxa: per run, the result of \code{int.lm_sparse} followed by what describes the regression (reference taxon, covariates of interest, number of runs, the partitions, number of covariates, the partition's number, the names of the taxa, the pairs that cannot be identified, the false discovery rate)
 #' @import doRNG
 #' @importFrom foreach foreach
 #' @importFrom foreach registerDoSEQ
@@ -93,19 +95,20 @@ int.bootResuHDCI <- function(data,
       " parallel jobs are registered for analyzing reference taxa in Phase 2")
   }
 
-  cl <- parallel::makeCluster(paraJobs)
-
-
-  parallel::clusterExport(
-    cl = cl,
-    varlist = allFunc,
-    envir = environment()
-  )
-
-  doParallel::registerDoParallel(cl)
-
   if (sequentialRun) {
     foreach::registerDoSEQ()
+  } else {
+    # worker processes only for a parallel run, and always stopped again
+    cl <- parallel::makeCluster(paraJobs)
+    on.exit(parallel::stopCluster(cl), add = TRUE)
+
+    parallel::clusterExport(
+      cl = cl,
+      varlist = allFunc,
+      envir = environment()
+    )
+
+    doParallel::registerDoParallel(cl)
   }
 
   i <- numeric(0)
@@ -159,5 +162,7 @@ int.bootResuHDCI <- function(data,
     return(bootResu_k)
 
   }
+
+  return(phase2res)
 
 }

@@ -54,7 +54,8 @@ microbiomeIFAAPooledDS(
 \code{microbiomeIFAAPooledDS} returns a list consisting of intermediary results, mostly matrix crossproducts, from which estimates will be calculated on the client-side, and some additional information.
 }
 \description{
-This function calls a custom version of the native R function IFAA from the IFAA package.
+This function calls a custom version of the native R function IFAA from the IFAA package
+by Quran Wu and Zhigang Li (\doi{10.18129/B9.bioc.IFAA}).
 }
 \details{
 The function computes an association from a SummarizedExperiment object with a given set of

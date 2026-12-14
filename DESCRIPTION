@@ -1,9 +1,9 @@
 Package: dsIntestinalMicrobiomics
 Type: Package
-Maintainer: <Florian.Schwarz@dife.de>
-Author: <Florian.Schwarz@dife.de>
+Authors@R: 
+    person("Florian", "Schwarz", email = "Florian.Schwarz@dife.de", role = c("aut", "cre"))
 Version: 1.0.1
-License: GPL-3 + file LICENSE
+License: GPL-3
 Title: DataSHIELD server side functions for the dsIntestinalMicrobiomics package
 Description: Server side functions for microbiome analysis with DataSHIELD.
 Depends: 
@@ -13,24 +13,26 @@ Depends:
 Imports: 
   foreach,
   doParallel,
-  dplyr,
-  tidyr,
   Matrix,
   MatrixExtra,
   methods,
-  DescTools(<= 0.99.50),
+  DescTools,
   SummarizedExperiment,
-  parallelly
+  parallelly,
+  parallel,
+  stats,
+  stringr
 biocViews: 
 AggregateMethods:
+  microbiomeMZILNDS,
   microbiomeMZILNPooledDS,
   microbiomeIFAAPooledDS
 AssignMethods:
   summarizedExperimentDS
-Remotes: datashield/dsBase, cran/DescTools@0.99.50
-RoxygenNote: 7.3.1
 Encoding: UTF-8
 Suggests: 
     testthat (>= 3.0.0),
-    remotes
+    withr,
+    IFAA
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2
