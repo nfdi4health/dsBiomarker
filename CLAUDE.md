@@ -112,3 +112,31 @@ Cross items out when done instead of deleting them.
   the README (badges, install lines) and the `server:` / owner references
   follow. The entry in the DataSHIELD package catalogue is the
   maintainer's.
+
+### 3. CRAN (a candidate, maintainer 2026-12-14; no date)
+
+In place since 2026-12-14, so they have run many times before a first
+submission:
+
+- `release-trigger.yml`: the job `cran-waiting-time` (`cran-wait-check.yml`).
+  It passes while the package isn't on CRAN; afterwards a release needs 60
+  days since the last submission, or the label `cran-hotfix` on the pull
+  request. On `main` it is a required check (repo-governance's
+  `protect-main-cran`): keep the job's name.
+- `release-publish.yml`: the job `cran` (`cran-submit.yml`) after each
+  release, as a dry run: it builds the package and shows what would be
+  sent, sends nothing and sets no tag.
+
+Before a real submission:
+
+- **Checked on ubuntu only** (a server package runs on the studies' Linux
+  servers). CRAN checks on Windows and macOS too, and with R-devel: widen
+  `r-cmd-check.yml` and the check in `release-trigger.yml` (`os-list`,
+  `r-version-list`, `as-cran: true`) and get them green first.
+- **Licence:** the open question above (IFAA's code is `GPL-2`, this
+  package `GPL-3`) must be settled before a submission.
+- **`cran-comments.md`** has placeholders for the check results and test
+  environments: fill them in from the release check, and check Windows
+  with win-builder (`devtools::check_win_devel()`).
+- Then `dry-run: false` for the `cran` job in `release-publish.yml`, and
+  the maintainer confirms CRAN's email after each submission.
