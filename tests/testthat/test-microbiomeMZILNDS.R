@@ -91,7 +91,7 @@ test_that("microbiomeMZILNDS uses all covariates when none is named", {
 
 })
 
-test_that("microbiomeMZILNDS stops when the model is too large for the samples", {
+test_that("the MZILN functions stop when the model is too large for the samples", {
 
   # 4 parameters per taxon (3 covariates and the intercept), 12 samples: more than a third
   small <- make_experiment(make_microbiome_data(1, n = 12, zero_share = 0))
@@ -99,12 +99,17 @@ test_that("microbiomeMZILNDS stops when the model is too large for the samples",
   expect_error(run_mziln(microbiomeMZILNDS, "small", "all", "taxon1", "age,sex,bmi"),
                "The model has too many parameters for the number of samples (4 parameters per taxon, 12 samples)", fixed = TRUE)
 
-  # the pooled function, which returns no estimates, does not make this check
-  expect_type(run_mziln(microbiomeMZILNPooledDS, "small", "all", "taxon1", "age,sex,bmi"), "list")
+  # the pooled function too: its cross products would give the same estimates
+  expect_error(run_mziln(microbiomeMZILNPooledDS, "small", "all", "taxon1", "age,sex,bmi"),
+               "The model has too many parameters for the number of samples (4 parameters per taxon, 12 samples)", fixed = TRUE)
+
+  # two parameters per taxon are few enough for 12 samples
+  expect_s3_class(run_mziln(microbiomeMZILNDS, "small", "all", "taxon1", "age"), "data.frame")
+  expect_type(run_mziln(microbiomeMZILNPooledDS, "small", "all", "taxon1", "age"), "list")
 
 })
 
-test_that("microbiomeMZILNDS stops when a taxon has too few non-zero values for the model", {
+test_that("the MZILN functions stop when a taxon has too few non-zero values for the model", {
 
   data <- make_microbiome_data(1, n = 60)
   # 8 values that are not zero: enough for the general check (3), too few for 3 parameters (9 needed)
@@ -114,12 +119,16 @@ test_that("microbiomeMZILNDS stops when a taxon has too few non-zero values for 
   expect_error(run_mziln(microbiomeMZILNDS, "sparse", "all", "taxon1", "age,sex"),
                "The following microbiome variables have too few non-zero values for a model with 3 parameters per taxon, leading to a possible risk of disclosure: taxon3.", fixed = TRUE)
 
+  expect_error(run_mziln(microbiomeMZILNPooledDS, "sparse", "all", "taxon1", "age,sex"),
+               "The following microbiome variables have too few non-zero values for a model with 3 parameters per taxon, leading to a possible risk of disclosure: taxon3.", fixed = TRUE)
+
   # with one covariate (2 parameters) 8 values are enough
   expect_s3_class(run_mziln(microbiomeMZILNDS, "sparse", "all", "taxon1", "age"), "data.frame")
+  expect_type(run_mziln(microbiomeMZILNPooledDS, "sparse", "all", "taxon1", "age"), "list")
 
 })
 
-test_that("microbiomeMZILNDS stops when a value of a binary covariate has too few samples", {
+test_that("the MZILN functions stop when a value of a binary covariate has too few samples", {
 
   data <- make_microbiome_data(1, n = 60)
   data$sex <- c(1, 1, rep(0, 58))
@@ -128,8 +137,12 @@ test_that("microbiomeMZILNDS stops when a value of a binary covariate has too fe
   expect_error(run_mziln(microbiomeMZILNDS, "unbalanced", "all", "taxon1", "age,sex"),
                "The following binary covariates have a value with fewer samples than the disclosure threshold allows: sex", fixed = TRUE)
 
+  expect_error(run_mziln(microbiomeMZILNPooledDS, "unbalanced", "all", "taxon1", "age,sex"),
+               "The following binary covariates have a value with fewer samples than the disclosure threshold allows: sex", fixed = TRUE)
+
   # not a problem when the covariate is not part of the model
   expect_s3_class(run_mziln(microbiomeMZILNDS, "unbalanced", "all", "taxon1", "age"), "data.frame")
+  expect_type(run_mziln(microbiomeMZILNPooledDS, "unbalanced", "all", "taxon1", "age"), "list")
 
 })
 

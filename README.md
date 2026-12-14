@@ -27,8 +27,10 @@ The data sets and other objects are given to the functions by name; a name is on
 
 ### Disclosure checks
 
-- Every microbiome variable needs at least `nfilter.tab` values that are not zero, and every covariate at least `nfilter.tab` values that are not missing (all analysis functions).
-- `microbiomeMZILNDS` returns estimates and therefore also stops when the model is too large for the data: the number of parameters per taxon (covariates and intercept) may not exceed the share `nfilter.glm` of the number of samples, nor of the number of samples in which a taxon is not zero; and both values of a binary covariate need at least `nfilter.tab` samples.
+- Every microbiome variable needs at least `nfilter.tab` values that are not zero, and every covariate at least `nfilter.tab` values that are not missing.
+- The model must not be too large for the data: the number of parameters per taxon (covariates and intercept) may not exceed the share `nfilter.glm` of the number of samples, nor of the number of samples in which a taxon is not zero; and both values of a binary covariate need at least `nfilter.tab` samples.
+
+All analysis functions make both checks: the estimates of a model that is too large reproduce the data, and the cross products the pooled functions return give exactly these estimates.
 
 `nfilter.tab` and `nfilter.glm` are the disclosure settings of the DataSHIELD server.
 

@@ -1,9 +1,11 @@
 #'
-#' @title Checks whether estimates of the model may leave the server
-#' @description Internal function of \code{microbiomeMZILNDS}: stops when the model is too close to
-#' saturated for its estimates to be returned.
+#' @title Checks whether the model is small enough for its results to leave the server
+#' @description Internal function of the analysis functions (\code{microbiomeMZILNDS},
+#' \code{microbiomeMZILNPooledDS}, \code{microbiomeIFAAPooledDS}): stops when the model is too close to
+#' saturated for its results to be returned.
 #' @details Estimates of a model with (nearly) as many parameters as observations reproduce the
-#' observations. As in the regression functions of dsBase, the number of parameters must not exceed
+#' observations, and the cross products the pooled functions return give exactly these estimates on
+#' the client-side. As in the regression functions of dsBase, the number of parameters must not exceed
 #' the share \code{nfilter.glm} of the number of observations. Each ratio of a taxon to the reference
 #' taxon has one parameter per covariate and an intercept, so the rule is applied to the number of
 #' samples and to the number of samples in which each taxon is not zero. In addition, both values of
@@ -21,7 +23,7 @@
 #' @noRd
 #'
 
-int.disclosureCheckEstimates <- function(data, Mprefix, covsPrefix, binaryInd, microbName, newMicrobNames, xNames){
+int.disclosureCheckModel <- function(data, Mprefix, covsPrefix, binaryInd, microbName, newMicrobNames, xNames){
 
   thr <- dsBase::listDisclosureSettingsDS()
   nfilter.tab <- as.numeric(thr$nfilter.tab)

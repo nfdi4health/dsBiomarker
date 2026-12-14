@@ -69,9 +69,8 @@ Cross items out when done instead of deleting them.
   server-side function of `ds.microbiomeMZILN(type = "split")`, which the
   client called but which did not exist. `microbiomeMZILNPooledDS` and it
   share `int.mzilnRun()`; `int.mzilnEstimates()` turns the cross products
-  into estimates; `int.disclosureCheckEstimates()` holds the additional
-  checks for estimates that leave the server (`nfilter.glm`, binary
-  covariates).
+  into estimates; `int.disclosureCheckModel()` holds the checks of the
+  model size (`nfilter.glm`) and of binary covariates.
 
 ### Open questions (maintainer's decision, found 2026-12-14)
 
@@ -80,11 +79,14 @@ Cross items out when done instead of deleting them.
   under GPL-2 only cannot simply be passed on under GPL-3. To clarify
   before the release: this package under GPL-2 as well, or the IFAA
   authors' agreement.
-- **The pooled functions make only the first disclosure check**
-  (`nfilter.tab` values per variable), not the ones for the model size
-  and binary covariates that `microbiomeMZILNDS` makes. They return cross
-  products, not estimates, but those of a nearly saturated model are no
-  safer. Adding the checks there would stop analyses that run today.
+- ~~**The pooled functions made only the first disclosure check**~~
+  (`nfilter.tab` values per variable). Since 2026-12-14 (maintainer's
+  decision) `microbiomeMZILNPooledDS` and `microbiomeIFAAPooledDS` also
+  check the model size and binary covariates
+  (`int.disclosureCheckModel()`), like `microbiomeMZILNDS`: their cross
+  products give the estimates on the client. **Every analysis function
+  makes both checks; a new one must too.** Analyses with (nearly) as many
+  parameters as samples in a study no longer run.
 - **The pooled result carries more than the client needs:** the number of
   samples (`nSub`, `qualifyData`) and the random number seeds (attribute
   `rng`).

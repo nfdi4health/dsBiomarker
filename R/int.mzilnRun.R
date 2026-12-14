@@ -1,7 +1,8 @@
 #'
 #' @title Runs the regressions of the multivariate zero-inflated logistic normal model in one study
 #' @description Internal function of \code{microbiomeMZILNPooledDS} and \code{microbiomeMZILNDS}:
-#' checks the data for disclosure risks, prepares it and runs the regressions for each reference taxon.
+#' checks the data and the model for disclosure risks (\code{int.disclosureCheck},
+#' \code{int.disclosureCheckModel}), prepares the data and runs the regressions for each reference taxon.
 #' @details The steps follow the function \code{MZILN} of the IFAA package by Quran Wu and Zhigang Li
 #' (\doi{10.18129/B9.bioc.IFAA}), from which the internal functions are adapted. Instead of estimates,
 #' the regressions return their cross products, from which the estimates are calculated: for the pooled
@@ -17,8 +18,6 @@
 #' @param taxDropThresh the number of non-zero sequencing reads at or below which a taxon is dropped
 #' @param standardize a logical; if TRUE the covariates are standardized
 #' @param verbose a logical; if TRUE progress messages are printed on the server
-#' @param estimates a logical; if TRUE the additional disclosure checks for estimates that leave the
-#' server are made (\code{int.disclosureCheckEstimates})
 #' @return a list with the element \code{analysisResults}: per reference taxon the cross products of the
 #' regressions (\code{estiList}), the number of samples and the number of taxa
 #' @author Florian Schwarz for the German Institute of Human Nutrition
@@ -37,8 +36,7 @@ int.mzilnRun <- function(experiment_dat,
                          paraJobs,
                          taxDropThresh,
                          standardize,
-                         verbose,
-                         estimates = FALSE){
+                         verbose){
 
   sequentialRun = TRUE
 
@@ -118,18 +116,17 @@ int.mzilnRun <- function(experiment_dat,
   microbName <- runMeta$microbName
   newMicrobNames <- runMeta$newMicrobNames
 
-  if (estimates) {
-    # estimates leave the server: the model must not be close to saturated
-    int.disclosureCheckEstimates(
-      data = data,
-      Mprefix = Mprefix,
-      covsPrefix = covsPrefix,
-      binaryInd = binaryInd,
-      microbName = microbName,
-      newMicrobNames = newMicrobNames,
-      xNames = runMeta$xNames
-    )
-  }
+  # the model must not be close to saturated: its estimates, or the cross
+  # products that give them, leave the server
+  int.disclosureCheckModel(
+    data = data,
+    Mprefix = Mprefix,
+    covsPrefix = covsPrefix,
+    binaryInd = binaryInd,
+    microbName = microbName,
+    newMicrobNames = newMicrobNames,
+    xNames = runMeta$xNames
+  )
 
   rm(runMeta)
 

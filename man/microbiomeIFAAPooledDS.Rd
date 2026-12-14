@@ -60,6 +60,16 @@ by Quran Wu and Zhigang Li (\doi{10.18129/B9.bioc.IFAA}).
 \details{
 The function computes an association from a SummarizedExperiment object with a given set of
 microbiome taxa, covariates and confounders. In contrast to the native R function, there is no phase1 for random refTaxa selection.
+
+The function stops when
+\itemize{
+  \item a microbiome variable has fewer non-zero values, or a covariate fewer non-missing values,
+  than the disclosure setting \code{nfilter.tab},
+  \item the number of parameters per taxon (the covariates and the intercept) exceeds the share
+  \code{nfilter.glm} of the number of samples, or of the number of samples in which a taxon is not zero,
+  \item a value of a binary covariate has fewer than \code{nfilter.tab} samples.
+}
+The cross products of a model that is too large for the data would give estimates that reproduce the data.
 }
 \author{
 Florian Schwarz for the German Institute of Human Nutrition

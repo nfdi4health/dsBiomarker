@@ -11,10 +11,10 @@
 #' (\doi{10.18129/B9.bioc.IFAA}); on the same data the function returns the estimates of
 #' \code{IFAA::MZILN}.
 #'
-#' Because estimates leave the server, the function stops when
+#' Like \code{microbiomeMZILNPooledDS}, the function stops when
 #' \itemize{
 #'   \item a microbiome variable has fewer non-zero values, or a covariate fewer non-missing values,
-#'   than the disclosure setting \code{nfilter.tab} (as in \code{microbiomeMZILNPooledDS}),
+#'   than the disclosure setting \code{nfilter.tab},
 #'   \item the number of parameters per taxon (the covariates and the intercept) exceeds the share
 #'   \code{nfilter.glm} of the number of samples, or of the number of samples in which a taxon is not zero,
 #'   \item a value of a binary covariate has fewer than \code{nfilter.tab} samples.
@@ -64,8 +64,7 @@ microbiomeMZILNDS <- function(SumExp,
                           paraJobs = paraJobs,
                           taxDropThresh = taxDropThresh,
                           standardize = standardize,
-                          verbose = verbose,
-                          estimates = TRUE)
+                          verbose = verbose)
 
   if(!(is.null(microbVar_ds))){
     sub_taxa <- unlist(strsplit(microbVar_ds, split=","))
