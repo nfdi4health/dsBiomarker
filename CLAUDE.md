@@ -88,10 +88,11 @@ Cross items out when done instead of deleting them.
 - **The pooled result carries more than the client needs:** the number of
   samples (`nSub`, `qualifyData`) and the random number seeds (attribute
   `rng`).
-- **Many taxa:** the regressions are split into partitions of taxa (above
-  about 200 / (covariates + 1) taxa). `microbiomeMZILNDS` puts them
-  together; the client's pooled calculation reads only the first
-  partition (see the client package's `CLAUDE.md`).
+- ~~**Many taxa:**~~ the regressions are split into partitions of taxa
+  (above about 200 / (covariates + 1) taxa). `microbiomeMZILNDS` puts them
+  together; the client's pooled calculation read only the first partition
+  (fixed in the client package, 2026-12-14: it combines partitions and
+  runs).
 - **`paraJobs` has no effect:** `sequentialRun` is fixed to `TRUE` in the
   server functions.
 
