@@ -27,25 +27,16 @@ test_that("microbiomeMZILNDS returns one row per taxon and covariate", {
 
 })
 
+# The reference results of IFAA::MZILN are stored (fixtures/ifaa_mziln.rds, made by
+# data-raw/ifaa_mziln_reference.R from the same data), so the tests don't need IFAA installed.
 test_that("microbiomeMZILNDS returns the estimates of IFAA::MZILN", {
-  skip_if_not_installed("IFAA")
 
   data <- make_microbiome_data(2)
   experiment <- make_experiment(data)
 
   res <- run_mziln(microbiomeMZILNDS, "experiment", "all", "taxon1,taxon3", "age,sex,bmi")
 
-  experiment_ifaa <- SummarizedExperiment::SummarizedExperiment(
-    assays = list(MicrobData = t(data[, paste0("taxon", 1:6)])),
-    colData = data[, c("age", "sex", "bmi")])
-
-  expected <- suppressMessages(IFAA::MZILN(experiment_dat = experiment_ifaa,
-                                           microbVar = "all",
-                                           refTaxa = c("taxon1", "taxon3"),
-                                           allCov = c("age", "sex", "bmi"),
-                                           sequentialRun = TRUE,
-                                           verbose = FALSE))
-  expected <- as.data.frame(expected$full_results)
+  expected <- readRDS(test_path("fixtures", "ifaa_mziln.rds"))$six_taxa
 
   expect_equal(res$RefTaxa, expected$ref_tax)
   expect_equal(res$Taxa, expected$taxon)
@@ -165,11 +156,9 @@ test_that("microbiomeMZILNDS refuses what is no SummarizedExperiment object or n
 })
 
 test_that("microbiomeMZILNDS puts the partitions of many taxa together as IFAA::MZILN does", {
-  skip_if_not_installed("IFAA")
 
   # with 140 taxa and two covariates the regression is split into two partitions of taxa
   data <- make_microbiome_data(3, n = 150, n_taxa = 140, zero_share = 0.3)
-  taxa <- paste0("taxon", 1:140)
   experiment <- make_experiment(data, covariates = c("age", "sex"))
 
   pooled <- run_mziln(microbiomeMZILNPooledDS, "experiment", "all", "taxon1", "age,sex")
@@ -177,17 +166,7 @@ test_that("microbiomeMZILNDS puts the partitions of many taxa together as IFAA::
 
   res <- run_mziln(microbiomeMZILNDS, "experiment", "all", "taxon1", "age,sex")
 
-  experiment_ifaa <- SummarizedExperiment::SummarizedExperiment(
-    assays = list(MicrobData = t(data[, taxa])),
-    colData = data[, c("age", "sex")])
-
-  expected <- suppressMessages(IFAA::MZILN(experiment_dat = experiment_ifaa,
-                                           microbVar = "all",
-                                           refTaxa = "taxon1",
-                                           allCov = c("age", "sex"),
-                                           sequentialRun = TRUE,
-                                           verbose = FALSE))
-  expected <- as.data.frame(expected$full_results)
+  expected <- readRDS(test_path("fixtures", "ifaa_mziln.rds"))$many_taxa
 
   expect_equal(nrow(res), 2 * 139)
   expect_equal(res$Taxa, expected$taxon)

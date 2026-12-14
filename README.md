@@ -48,7 +48,7 @@ remotes::install_github("nfdi4health/dsIntestinalMicrobiomics")
 
 ## Acknowledgements
 
-The models and most internal functions of this package (the files `R/int.*.R`) are adapted from the R package [IFAA](https://bioconductor.org/packages/IFAA) by Quran Wu and Zhigang Li (doi: [10.18129/B9.bioc.IFAA](https://doi.org/10.18129/B9.bioc.IFAA)). On the data of one study, `microbiomeMZILNDS` returns the estimates of `IFAA::MZILN`; the package's tests check this.
+The models and most internal functions of this package (the files `R/int.*.R`) are adapted from the R package [IFAA](https://bioconductor.org/packages/IFAA) by Quran Wu and Zhigang Li (doi: [10.18129/B9.bioc.IFAA](https://doi.org/10.18129/B9.bioc.IFAA)). On the data of one study, `microbiomeMZILNDS` returns the estimates of `IFAA::MZILN`; the package's tests check this against stored results of IFAA 1.16.0 (`data-raw/ifaa_mziln_reference.R` makes them).
 
 I am thankful for the help and support of the DataSHIELD Developer Team.
 

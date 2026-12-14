@@ -65,6 +65,12 @@ Cross items out when done instead of deleting them.
 - ~~Tests~~: all four exported functions, the disclosure checks and the
   loader. `microbiomeMZILNDS` is compared with `IFAA::MZILN`; the pooled
   cross products of two studies with the estimates on the combined data.
+  The IFAA results are stored (`tests/testthat/fixtures/ifaa_mziln.rds`,
+  IFAA 1.16.0), made by `data-raw/ifaa_mziln_reference.R` from the tests'
+  data (`tests/testthat/helper-data.R`): run it again when that data
+  changes. IFAA is not in `Suggests` (2026-12-14): its release for the
+  previous R version imports HDCI, which left CRAN in May 2026, so the
+  check with that R version could not install the dependencies.
 - **`microbiomeMZILNDS` built** (maintainer's decision, 2026-12-14): the
   server-side function of `ds.microbiomeMZILN(type = "split")`, which the
   client called but which did not exist. `microbiomeMZILNPooledDS` and it
