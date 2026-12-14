@@ -2,7 +2,7 @@
 
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/FlorianSchw/dsIntestinalMicrobiomics/actions/workflows/github-actions.yml/badge.svg)](https://github.com/FlorianSchw/dsIntestinalMicrobiomics/actions/workflows/github-actions.yml)
+[![R-CMD-check](https://github.com/nfdi4health/dsIntestinalMicrobiomics/actions/workflows/r-cmd-check.yml/badge.svg)](https://github.com/nfdi4health/dsIntestinalMicrobiomics/actions/workflows/r-cmd-check.yml)
 [![codecov](https://codecov.io/gh/FlorianSchw/dsIntestinalMicrobiomics/graph/badge.svg?token=TO8DZJF8VQ)](https://codecov.io/gh/FlorianSchw/dsIntestinalMicrobiomics)
 <!-- badges: end -->
 
