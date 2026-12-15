@@ -3,16 +3,16 @@
 Server-side package for biomarker analysis in DataSHIELD, starting with microbiome data.
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/nfdi4health/dsIntestinalMicrobiomics/actions/workflows/r-cmd-check.yml/badge.svg)](https://github.com/nfdi4health/dsIntestinalMicrobiomics/actions/workflows/r-cmd-check.yml)
-[![codecov](https://codecov.io/gh/nfdi4health/dsIntestinalMicrobiomics/graph/badge.svg)](https://codecov.io/gh/nfdi4health/dsIntestinalMicrobiomics)
+[![R-CMD-check](https://github.com/nfdi4health/dsBiomarker/actions/workflows/r-cmd-check.yml/badge.svg)](https://github.com/nfdi4health/dsBiomarker/actions/workflows/r-cmd-check.yml)
+[![codecov](https://codecov.io/gh/nfdi4health/dsBiomarker/graph/badge.svg)](https://codecov.io/gh/nfdi4health/dsBiomarker)
 <!-- badges: end -->
 
-> **Renamed with release 2.0.0:** the package was called `dsIntestinalMicrobiomics` until then (its client `dsIntestinalMicrobiomicsClient`, now `dsBiomarkerClient`). The function names are unchanged. Release 2.0.0 is a breaking release: the 1.x versions are no longer maintained. The repository keeps its former name until it is renamed, so the links and the install line below still use it.
+> **Renamed with release 2.0.0:** the package was called `dsIntestinalMicrobiomics` until then (its client `dsIntestinalMicrobiomicsClient`, now `dsBiomarkerClient`). The function names are unchanged. Release 2.0.0 is a breaking release: the 1.x versions are no longer maintained. The repository was renamed with it (formerly `nfdi4health/dsIntestinalMicrobiomics`); GitHub redirects the former addresses.
 
 ## About DataSHIELD
 
 DataSHIELD is a software package for non-disclosive federated data analysis using a client - server function architecture. For further information, visit https://www.datashield.org.
-This is the server-side part of the package. The corresponding client-side package is [dsBiomarkerClient](https://github.com/nfdi4health/dsIntestinalMicrobiomicsClient).
+This is the server-side part of the package. The corresponding client-side package is [dsBiomarkerClient](https://github.com/nfdi4health/dsBiomarkerClient).
 
 ## What the package offers
 
@@ -45,7 +45,7 @@ install.packages("BiocManager")
 BiocManager::install("SummarizedExperiment")
 
 install.packages("remotes")
-remotes::install_github("nfdi4health/dsIntestinalMicrobiomics")
+remotes::install_github("nfdi4health/dsBiomarker")
 ```
 
 ## Acknowledgements
@@ -56,7 +56,7 @@ I am thankful for the help and support of the DataSHIELD Developer Team.
 
 ## Help and feedback
 
-Questions, problems and ideas are welcome as [issues](https://github.com/nfdi4health/dsIntestinalMicrobiomics/issues).
+Questions, problems and ideas are welcome as [issues](https://github.com/nfdi4health/dsBiomarker/issues).
 
 ## Contact
 
