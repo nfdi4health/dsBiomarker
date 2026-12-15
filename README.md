@@ -1,20 +1,22 @@
-# dsIntestinalMicrobiomics
+# dsBiomarker
 
-Server-side package for microbiome analysis in DataSHIELD.
+Server-side package for biomarker analysis in DataSHIELD, starting with microbiome data.
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/nfdi4health/dsIntestinalMicrobiomics/actions/workflows/r-cmd-check.yml/badge.svg)](https://github.com/nfdi4health/dsIntestinalMicrobiomics/actions/workflows/r-cmd-check.yml)
 [![codecov](https://codecov.io/gh/nfdi4health/dsIntestinalMicrobiomics/graph/badge.svg)](https://codecov.io/gh/nfdi4health/dsIntestinalMicrobiomics)
 <!-- badges: end -->
 
+> **Renamed with release 2.0.0:** the package was called `dsIntestinalMicrobiomics` until then (its client `dsIntestinalMicrobiomicsClient`, now `dsBiomarkerClient`). The function names are unchanged. Release 2.0.0 is a breaking release: the 1.x versions are no longer maintained. The repository keeps its former name until it is renamed, so the links and the install line below still use it.
+
 ## About DataSHIELD
 
 DataSHIELD is a software package for non-disclosive federated data analysis using a client - server function architecture. For further information, visit https://www.datashield.org.
-This is the server-side part of the package. The corresponding client-side package is [dsIntestinalMicrobiomicsClient](https://github.com/nfdi4health/dsIntestinalMicrobiomicsClient).
+This is the server-side part of the package. The corresponding client-side package is [dsBiomarkerClient](https://github.com/nfdi4health/dsIntestinalMicrobiomicsClient).
 
 ## What the package offers
 
-The functions of this package run on the DataSHIELD servers of the studies. Analysts call them through the functions of dsIntestinalMicrobiomicsClient, never directly.
+The functions of this package run on the DataSHIELD servers of the studies. Analysts call them through the functions of dsBiomarkerClient, never directly.
 
 | Server-side function | Type | Called by (client) | What it does |
 |---|---|---|---|

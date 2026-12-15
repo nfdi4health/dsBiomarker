@@ -1,13 +1,13 @@
-# Project: dsIntestinalMicrobiomics (to become dsBiomarker)
+# Project: dsBiomarker (until 2.0.0: dsIntestinalMicrobiomics)
 
 ## What this repo is
 
 A DataSHIELD server-side package: functions for biomarker analysis, starting with microbiome data (taxa from stool samples count as biomarkers). Its counterpart is
 `nfdi4health/dsIntestinalMicrobiomicsClient`. Moved to `nfdi4health` on 2026-12-14.
 
-**Rename (decided 2026-12):** the package becomes `dsBiomarker` with
-release 2.0.0, a breaking release; the GitHub repository is renamed after
-it. New biomarker functions (indices, further microbiome methods) are
+**Renamed (2026-12-15):** the package is `dsBiomarker` since release 2.0.0, a
+breaking release (until then `dsIntestinalMicrobiomics`). The GitHub repository
+keeps its former name until the maintainer renames it. New biomarker functions (indices, further microbiome methods) are
 proposed through `nfdi4health/datashield-function-ideas`, not planned here.
 
 ## How to work here
@@ -33,8 +33,10 @@ proposed through `nfdi4health/datashield-function-ideas`, not planned here.
   repository's Anthropic service account); the implementer runs in a
   private runner repository; the roxygen and test bots are not set up
   yet (decided 2026-12-14: later).
-- **Releases** are dry runs (`release-publish.yml`: `dry-run: true`) until
-  the first real one, 2.0.0.
+- **Releases** are real since 2.0.0 (`release-publish.yml`: `dry-run: false`):
+  a `dev` -> `main` pull request tags and publishes the next version. The
+  CRAN step after it stays a dry run (see 3.). **The 1.x versions are not
+  maintained** (maintainer, 2026-12-15): no fixes or releases for them.
 
 ## To do
 
@@ -105,9 +107,11 @@ Cross items out when done instead of deleting them.
 
 ### 2. Release 2.0.0
 
-- The breaking pull request: rename the package to `dsBiomarker`
-  (`DESCRIPTION`, `NAMESPACE`, `.Rproj`, README, tests), and set `dry-run: false` in
-  `release-publish.yml`. Ask the maintainer before it (breaking).
+- ~~The breaking pull request~~ (2026-12-15; the rename was the maintainer's decision): the
+  package renamed to `dsBiomarker` (`DESCRIPTION`, `.Rproj`, README, tests;
+  the function names kept) and `dry-run: false` in `release-publish.yml`.
+  Its commit carries the `BREAKING CHANGE:` footer, which lists what
+  changed for users since 1.0.1.
 - **IFAA stays** (maintainer's decision, 2026-12-14; dropping
   `microbiomeIFAAPooledDS` had been proposed). The DataSHIELD copy lacks
   IFAA's phase 1 (the automatic choice of reference taxa): the reference
@@ -117,6 +121,21 @@ Cross items out when done instead of deleting them.
   the README (badges, install lines) and the `server:` / owner references
   follow. The entry in the DataSHIELD package catalogue is the
   maintainer's.
+
+### After 2.0.0
+
+- **Tests without IFAA installed** (maintainer, 2026-12-15: keep as a note
+  for after 2.0.0). The two tests that compare `microbiomeMZILNDS` with
+  `IFAA::MZILN` need IFAA installed and are skipped where it isn't (R
+  before 4.6, see 1.). Idea: compare with stored results of IFAA instead,
+  so the comparison runs everywhere and IFAA can leave `Suggests`. A first
+  version (closed pull request #5: the results in an `.rds` file, a script
+  that makes them, the tests' data function in a helper file) was declined
+  for its layout: **no `data-raw` folder and no `fixtures` folder**
+  (maintainer). Where the stored results live instead is to be agreed
+  first, and the maintainer wants to go through the idea before anything
+  is built: how it works and what follows from it (who refreshes the
+  stored results and when, what the tests still prove without IFAA).
 
 ### 3. CRAN (a candidate, maintainer 2026-12-14; no date)
 

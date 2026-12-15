@@ -7,6 +7,6 @@
 # * https://testthat.r-lib.org/articles/special-files.html
 
 library(testthat)
-library(dsIntestinalMicrobiomics)
+library(dsBiomarker)
 
-test_check("dsIntestinalMicrobiomics")
+test_check("dsBiomarker")
