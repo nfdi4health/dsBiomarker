@@ -11,7 +11,7 @@ Server-side package for biomarker analysis in DataSHIELD, starting with microbio
 
 ## About DataSHIELD
 
-DataSHIELD is a software package for non-disclosive federated data analysis using a client - server function architecture. For further information, visit https://www.datashield.org.
+DataSHIELD is a software package for non-disclosive federated data analysis using a client - server function architecture. For further information, visit https://datashield.org.
 This is the server-side part of the package. The corresponding client-side package is [dsBiomarkerClient](https://github.com/nfdi4health/dsBiomarkerClient).
 
 ## What the package offers
