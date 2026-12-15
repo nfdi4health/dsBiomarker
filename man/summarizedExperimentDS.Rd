@@ -21,6 +21,3 @@ This function calls the native R function from Bioconductor
 The function computes a SummarizedExperiment object from a data.frame with a given set of
 microbiome and covariate data.
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}

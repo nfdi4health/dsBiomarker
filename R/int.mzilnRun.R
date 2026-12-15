@@ -20,7 +20,6 @@
 #' @param verbose a logical; if TRUE progress messages are printed on the server
 #' @return a list with the element \code{analysisResults}: per reference taxon the cross products of the
 #' regressions (\code{estiList}), the number of samples and the number of taxa
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @import SummarizedExperiment
 #' @import dsBase
 #' @noRd

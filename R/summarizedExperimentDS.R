@@ -6,7 +6,6 @@
 #' @param microbiomeData is a string character of microbiome variables of interest (can be a vector of names)
 #' @param covariateData is a string character of covariate variables of interest (can be a vector of names)
 #' @return the object specified by the \code{newobj} argument of \code{ds.summarizedExperiment} or default name \code{sumExp.newobj}
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @import SummarizedExperiment
 #' @export
 #'

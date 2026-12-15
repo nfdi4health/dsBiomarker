@@ -71,6 +71,3 @@ The function stops when
 }
 The cross products of a model that is too large for the data would give estimates that reproduce the data.
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}

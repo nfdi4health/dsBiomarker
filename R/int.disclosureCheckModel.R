@@ -19,7 +19,6 @@
 #' @param newMicrobNames the internal names of the taxa, in the order of \code{microbName}
 #' @param xNames the names of the covariates
 #' @return nothing; the function stops with the names of the variables that do not pass
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @noRd
 #'
 
