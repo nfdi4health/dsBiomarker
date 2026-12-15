@@ -7,7 +7,7 @@ Server-side package for biomarker analysis in DataSHIELD, starting with microbio
 [![codecov](https://codecov.io/gh/nfdi4health/dsIntestinalMicrobiomics/graph/badge.svg)](https://codecov.io/gh/nfdi4health/dsIntestinalMicrobiomics)
 <!-- badges: end -->
 
-> **Renamed with release 2.0.0:** the package was called `dsIntestinalMicrobiomics` until then (its client `dsIntestinalMicrobiomicsClient`, now `dsBiomarkerClient`). The function names are unchanged. The repository keeps its former name until it is renamed, so the links and the install line below still use it.
+> **Renamed with release 2.0.0:** the package was called `dsIntestinalMicrobiomics` until then (its client `dsIntestinalMicrobiomicsClient`, now `dsBiomarkerClient`). The function names are unchanged. Release 2.0.0 is a breaking release: the 1.x versions are no longer maintained. The repository keeps its former name until it is renamed, so the links and the install line below still use it.
 
 ## About DataSHIELD
 

@@ -35,7 +35,8 @@ proposed through `nfdi4health/datashield-function-ideas`, not planned here.
   yet (decided 2026-12-14: later).
 - **Releases** are real since 2.0.0 (`release-publish.yml`: `dry-run: false`):
   a `dev` -> `main` pull request tags and publishes the next version. The
-  CRAN step after it stays a dry run (see 3.).
+  CRAN step after it stays a dry run (see 3.). **The 1.x versions are not
+  maintained** (maintainer, 2026-12-15): no fixes or releases for them.
 
 ## To do
 
@@ -132,7 +133,9 @@ Cross items out when done instead of deleting them.
   that makes them, the tests' data function in a helper file) was declined
   for its layout: **no `data-raw` folder and no `fixtures` folder**
   (maintainer). Where the stored results live instead is to be agreed
-  first.
+  first, and the maintainer wants to go through the idea before anything
+  is built: how it works and what follows from it (who refreshes the
+  stored results and when, what the tests still prove without IFAA).
 
 ### 3. CRAN (a candidate, maintainer 2026-12-14; no date)
 
