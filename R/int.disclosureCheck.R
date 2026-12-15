@@ -8,7 +8,6 @@
 #' checked, also those that are not part of the analysis.
 #' @param experiment_dat the SummarizedExperiment object
 #' @return nothing; the function stops with the names of the variables that do not pass
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @noRd
 #'
 

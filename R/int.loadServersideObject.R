@@ -15,7 +15,6 @@
 #' @param env the environment in which the object is looked up. By default the
 #' environment the calling server-side function was called from.
 #' @return the object, or the column of it
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @noRd
 #'
 

@@ -40,6 +40,11 @@ proposed through `nfdi4health/datashield-function-ideas`, not planned here.
   a merge commit). The
   CRAN step after it stays a dry run (see 3.). **The 1.x versions are not
   maintained** (maintainer, 2026-12-15): no fixes or releases for them.
+- **No authors in the function help** (maintainer, 2026-12-15): functions
+  carry no `@author` line. People are credited in `DESCRIPTION`
+  (`Authors@R`), and who changed what is in the commit history; the
+  lines only went out of date. Don't add them back, in new functions
+  either.
 
 ## To do
 

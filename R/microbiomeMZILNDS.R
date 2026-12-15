@@ -33,7 +33,6 @@
 #' @return \code{microbiomeMZILNDS} returns a data frame with one row per reference taxon, taxon and covariate:
 #' the estimate, its standard error, the confidence interval, the unadjusted and the adjusted p value,
 #' the false discovery rate, whether the adjusted p value is below it, and the adjustment method.
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @importFrom stats p.adjust
 #' @importFrom stringr str_order
 #' @export
