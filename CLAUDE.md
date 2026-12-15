@@ -3,11 +3,11 @@
 ## What this repo is
 
 A DataSHIELD server-side package: functions for biomarker analysis, starting with microbiome data (taxa from stool samples count as biomarkers). Its counterpart is
-`nfdi4health/dsIntestinalMicrobiomicsClient`. Moved to `nfdi4health` on 2026-12-14.
+`nfdi4health/dsBiomarkerClient`. Moved to `nfdi4health` on 2026-12-14.
 
 **Renamed (2026-12-15):** the package is `dsBiomarker` since release 2.0.0, a
 breaking release (until then `dsIntestinalMicrobiomics`). The GitHub repository
-keeps its former name until the maintainer renames it. New biomarker functions (indices, further microbiome methods) are
+was renamed the same day (formerly `nfdi4health/dsIntestinalMicrobiomics`); GitHub redirects the former addresses. New biomarker functions (indices, further microbiome methods) are
 proposed through `nfdi4health/datashield-function-ideas`, not planned here.
 
 ## How to work here
@@ -105,7 +105,7 @@ Cross items out when done instead of deleting them.
 - **`paraJobs` has no effect:** `sequentialRun` is fixed to `TRUE` in the
   server functions.
 
-### 2. Release 2.0.0
+### 2. ~~Release 2.0.0~~ (released 2026-12-15)
 
 - ~~The breaking pull request~~ (2026-12-15; the rename was the maintainer's decision): the
   package renamed to `dsBiomarker` (`DESCRIPTION`, `.Rproj`, README, tests;
@@ -117,9 +117,8 @@ Cross items out when done instead of deleting them.
   IFAA's phase 1 (the automatic choice of reference taxa): the reference
   taxa must be given.
 - The server package is released before the client package.
-- Afterwards the repository is renamed to `dsBiomarker` (maintainer), and
-  the README (badges, install lines) and the `server:` / owner references
-  follow. The entry in the DataSHIELD package catalogue is the
+- ~~Afterwards the repository is renamed to `dsBiomarker`~~ (maintainer, 2026-12-15), and
+  the README (badges, install lines) follows. The entry in the DataSHIELD package catalogue is the
   maintainer's.
 
 ### After 2.0.0
