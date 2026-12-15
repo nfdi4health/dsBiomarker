@@ -69,6 +69,3 @@ Like \code{microbiomeMZILNPooledDS}, the function stops when
   \item a value of a binary covariate has fewer than \code{nfilter.tab} samples.
 }
 }
-\author{
-Florian Schwarz for the German Institute of Human Nutrition
-}

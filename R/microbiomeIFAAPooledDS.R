@@ -31,7 +31,6 @@
 #' @return \code{microbiomeIFAAPooledDS} returns a list consisting of intermediary results, mostly matrix crossproducts, from which estimates will be calculated on the client-side, and some additional information.
 #' @import dsBase
 #' @import SummarizedExperiment
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @export
 #'
 

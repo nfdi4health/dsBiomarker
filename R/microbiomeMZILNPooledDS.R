@@ -26,7 +26,6 @@
 #' @param standardize is a logical. If TRUE, the design matrix for X will be standardized in the analyses and the results. Default is FALSE.
 #' @param verbose Whether the process message is printed out to the console. Default is TRUE.
 #' @return {microbiomeMZILNPooledDS} returns a list consisting of intermediary results, mostly matrix crossproducts, from which estimates will be calculated on the client-side, and some additional information.
-#' @author Florian Schwarz for the German Institute of Human Nutrition
 #' @import SummarizedExperiment
 #' @import dsBase
 #' @export
