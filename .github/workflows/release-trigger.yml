@@ -29,6 +29,10 @@ jobs:
       # A server package runs on the studies' Linux servers: checked on ubuntu only.
       os-list: '["ubuntu-latest"]'
       r-version-list: '["release", "oldrel-1"]'
+      # IFAA (Suggests, two tests compare with it) can't be installed for R
+      # before 4.6: its release there imports HDCI, which left CRAN. It is
+      # left out on those versions, and the two tests are skipped.
+      extra-r-packages: 'IFAA=?ignore-before-r=4.6.0'
       timeout-minutes: 90
     secrets:
       codecov-token: ${{ secrets.CODECOV_TOKEN }}
