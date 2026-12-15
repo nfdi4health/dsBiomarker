@@ -1,0 +1,147 @@
+# Project: dsIntestinalMicrobiomics (to become dsBiomarker)
+
+## What this repo is
+
+A DataSHIELD server-side package: functions for biomarker analysis, starting with microbiome data (taxa from stool samples count as biomarkers). Its counterpart is
+`nfdi4health/dsIntestinalMicrobiomicsClient`. Moved to `nfdi4health` on 2026-12-14.
+
+**Rename (decided 2026-12):** the package becomes `dsBiomarker` with
+release 2.0.0, a breaking release; the GitHub repository is renamed after
+it. New biomarker functions (indices, further microbiome methods) are
+proposed through `nfdi4health/datashield-function-ideas`, not planned here.
+
+## How to work here
+
+- **Branches:** work goes into `dev` through pull requests from feature
+  branches; `main` only gets releases, through a `dev` -> `main` pull
+  request (`release-trigger.yml` checks, merges and starts
+  `release-publish.yml`). Commits follow Conventional Commits
+  (`commitlint.yml`): they decide the version.
+- **Claude Code sessions** name every branch `agent-suggest/<type>/<topic>`
+  (type as in the commit messages: `fix`, `feat`, `ci`, `docs`, ...) and
+  open one pull request per branch into `dev`, never stacked on another
+  branch. `cleanup-suggestion-branch.yml` deletes these branches once
+  their pull request is closed.
+- **Breaking changes:** before any commit that marks a breaking change
+  (`type!:` or a `BREAKING CHANGE:` footer), and before any change that
+  would break callers or users without such a marker, ask the maintainer
+  first: what breaks (inputs, arguments, file formats, behaviour), for
+  whom, and whether a non-breaking way exists.
+- **Workflows** in `.github/workflows/` are short callers of
+  `nfdi4health/datashield-workflows@v1`; read the workflow there instead
+  of guessing what an input does. Issue triage runs on the API (the
+  repository's Anthropic service account); the implementer runs in a
+  private runner repository; the roxygen and test bots are not set up
+  yet (decided 2026-12-14: later).
+- **Releases** are dry runs (`release-publish.yml`: `dry-run: true`) until
+  the first real one, 2.0.0.
+
+## To do
+
+Cross items out when done instead of deleting them.
+
+### 1. ~~R CMD check green on `dev`~~ (done 2026-12-14)
+
+- ~~`DESCRIPTION`: `Authors@R`~~: the maintainer only (`aut`, `cre`;
+  decided 2026-12-14). The authors of the IFAA package, from which the
+  `int.*` functions are adapted, are credited in the documentation of
+  those functions and in the README, not in `Authors@R` (maintainer's
+  decision).
+- ~~`DESCRIPTION`: the `DescTools` pin and `Remotes` removed~~; `dplyr`
+  and `tidyr` too (no longer used).
+- ~~MatrixExtra 0.1.15~~: `crossprod` / `tcrossprod` come from `Matrix`,
+  as in the current IFAA package.
+- ~~`R/int.bootResuHDCI.R`: worker processes~~: a cluster is only started
+  for a parallel run and always stopped (the functions always run
+  sequentially, so none is started; a test counts the connections).
+- ~~SummarizedExperiment from Bioconductor~~: the check installs it (and
+  IFAA, in `Suggests` for the tests).
+- ~~**Objects by name**~~: every `eval(parse(text = x))` is replaced by
+  `int.loadServersideObject()` (`R/int.loadServersideObject.R`), which
+  does what dsBase 7.0's internal `.loadServersideObject()` does, plus a
+  check of the permitted classes. **Use it for every object a function
+  receives by name; never `eval(parse())`.** Internal functions are named
+  `int....()`, one function per file.
+- ~~Tests~~: all four exported functions, the disclosure checks and the
+  loader. `microbiomeMZILNDS` is compared with `IFAA::MZILN`; the pooled
+  cross products of two studies with the estimates on the combined data.
+  IFAA can't be installed for R before 4.6 (its release there imports
+  HDCI, which left CRAN in May 2026): the check callers leave it out on
+  those versions (`extra-r-packages: 'IFAA=?ignore-before-r=4.6.0'`), and
+  the two tests are skipped there (`skip_if_not_installed()`). Drop the
+  line once the previous R version is 4.6.
+- **`microbiomeMZILNDS` built** (maintainer's decision, 2026-12-14): the
+  server-side function of `ds.microbiomeMZILN(type = "split")`, which the
+  client called but which did not exist. `microbiomeMZILNPooledDS` and it
+  share `int.mzilnRun()`; `int.mzilnEstimates()` turns the cross products
+  into estimates; `int.disclosureCheckModel()` holds the checks of the
+  model size (`nfilter.glm`) and of binary covariates.
+
+### Open questions (maintainer's decision, found 2026-12-14)
+
+- **Licence:** the IFAA package (1.16.0) states `License: GPL-2`, this
+  package `GPL-3`, and the `int.*` functions are adapted from IFAA. Code
+  under GPL-2 only cannot simply be passed on under GPL-3. To clarify
+  before the release: this package under GPL-2 as well, or the IFAA
+  authors' agreement.
+- ~~**The pooled functions made only the first disclosure check**~~
+  (`nfilter.tab` values per variable). Since 2026-12-14 (maintainer's
+  decision) `microbiomeMZILNPooledDS` and `microbiomeIFAAPooledDS` also
+  check the model size and binary covariates
+  (`int.disclosureCheckModel()`), like `microbiomeMZILNDS`: their cross
+  products give the estimates on the client. **Every analysis function
+  makes both checks; a new one must too.** Analyses with (nearly) as many
+  parameters as samples in a study no longer run.
+- **The pooled result carries more than the client needs:** the number of
+  samples (`nSub`, `qualifyData`) and the random number seeds (attribute
+  `rng`).
+- ~~**Many taxa:**~~ the regressions are split into partitions of taxa
+  (above about 200 / (covariates + 1) taxa). `microbiomeMZILNDS` puts them
+  together; the client's pooled calculation read only the first partition
+  (fixed in the client package, 2026-12-14: it combines partitions and
+  runs).
+- **`paraJobs` has no effect:** `sequentialRun` is fixed to `TRUE` in the
+  server functions.
+
+### 2. Release 2.0.0
+
+- The breaking pull request: rename the package to `dsBiomarker`
+  (`DESCRIPTION`, `NAMESPACE`, `.Rproj`, README, tests), and set `dry-run: false` in
+  `release-publish.yml`. Ask the maintainer before it (breaking).
+- **IFAA stays** (maintainer's decision, 2026-12-14; dropping
+  `microbiomeIFAAPooledDS` had been proposed). The DataSHIELD copy lacks
+  IFAA's phase 1 (the automatic choice of reference taxa): the reference
+  taxa must be given.
+- The server package is released before the client package.
+- Afterwards the repository is renamed to `dsBiomarker` (maintainer), and
+  the README (badges, install lines) and the `server:` / owner references
+  follow. The entry in the DataSHIELD package catalogue is the
+  maintainer's.
+
+### 3. CRAN (a candidate, maintainer 2026-12-14; no date)
+
+In place since 2026-12-14, so they have run many times before a first
+submission:
+
+- `release-trigger.yml`: the job `cran-waiting-time` (`cran-wait-check.yml`).
+  It passes while the package isn't on CRAN; afterwards a release needs 60
+  days since the last submission, or the label `cran-hotfix` on the pull
+  request. On `main` it is a required check (repo-governance's
+  `protect-main-cran`): keep the job's name.
+- `release-publish.yml`: the job `cran` (`cran-submit.yml`) after each
+  release, as a dry run: it builds the package and shows what would be
+  sent, sends nothing and sets no tag.
+
+Before a real submission:
+
+- **Checked on ubuntu only** (a server package runs on the studies' Linux
+  servers). CRAN checks on Windows and macOS too, and with R-devel: widen
+  `r-cmd-check.yml` and the check in `release-trigger.yml` (`os-list`,
+  `r-version-list`, `as-cran: true`) and get them green first.
+- **Licence:** the open question above (IFAA's code is `GPL-2`, this
+  package `GPL-3`) must be settled before a submission.
+- **`cran-comments.md`** has placeholders for the check results and test
+  environments: fill them in from the release check, and check Windows
+  with win-builder (`devtools::check_win_devel()`).
+- Then `dry-run: false` for the `cran` job in `release-publish.yml`, and
+  the maintainer confirms CRAN's email after each submission.

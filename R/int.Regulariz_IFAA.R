@@ -1,34 +1,31 @@
 #'
-#' @title Computes the association of microbiome data with covariates
-#' @description This function calls a custom version of the native R function IFAA from the IFAA package.
-#' @details internal function for the microbiomeIFAAPooledDS function.
-#' @param data Needs update
-#' @param testCovInd Needs update
-#' @param testCovInOrder Needs update
-#' @param testCovInNewNam Needs update
-#' @param microbName Needs update
-#' @param sub_taxa Needs update
-#' @param refTaxa Needs update
-#' @param refTaxa_newNam Needs update
-#' @param paraJobs Needs update
-#' @param binaryInd Needs update
-#' @param binaryInd_test Needs update
-#' @param covsPrefix Needs update
-#' @param Mprefix Needs update
-#' @param fwerRate Needs update
-#' @param allFunc Needs update
-#' @param adjust_method Needs update
-#' @param sequentialRun Needs update
-#' @param phase1_taxon_num Needs update
-#' @param trans_x_col Needs update
-#' @param spar_cutoff Needs update
+#' @title Runs the regressions of the IFAA model for the given reference taxa
+#' @description Internal function of \code{microbiomeIFAAPooledDS}: finds the pairs of taxa and binary covariates whose association cannot be identified, partitions the taxa and runs the regressions for every reference taxon.
+#' @details Adapted from the function \code{Regulariz} of the IFAA package by Quran Wu and Zhigang Li
+#' (\doi{10.18129/B9.bioc.IFAA}). The first phase of the original, which chooses the reference taxa, is not part of it: the reference taxa are given.
+#' @param data the analysis data as prepared by \code{int.metaData}: one row per sample, the taxa and the covariates under their internal names
+#' @param testCovInd the positions of the covariates of interest among the covariates
+#' @param testCovInOrder the names of the covariates of interest, in the order of the data
+#' @param testCovInNewNam the internal names of the covariates of interest
+#' @param microbName the names of the taxa
+#' @param sub_taxa the names of the taxa of interest, or "all"
+#' @param refTaxa the names of the reference taxa
+#' @param refTaxa_newNam the internal names of the reference taxa
+#' @param paraJobs the number of parallel jobs, used only if \code{sequentialRun} is FALSE; NULL for the number of cores minus two
+#' @param binaryInd the positions of the binary covariates among the covariates
+#' @param binaryInd_test the positions of the binary covariates among the covariates of interest
+#' @param covsPrefix the prefix of the internal names of the covariates
+#' @param Mprefix the prefix of the internal names of the taxa
+#' @param fwerRate the false discovery rate; passed on with the results
+#' @param allFunc the names of the internal functions the worker processes of a parallel run need
+#' @param adjust_method the method for the p value adjustment
+#' @param sequentialRun a logical; if TRUE the regressions run one after another and no worker processes are started
+#' @param phase1_taxon_num not used; kept from the IFAA package
+#' @param trans_x_col the number of columns of the design matrix aimed at per partition of the taxa
+#' @param spar_cutoff with sparse data the partitions get more taxa: at least this number divided by the share of non-zero values in a typical sample
+#' @return a list with, per reference taxon, the cross products of the regressions (\code{estiList}), the number of samples and the number of taxa
 #' @importFrom stats median
 #'
-
-
-
-
-
 
 int.Regulariz_IFAA <- function(data,
                       testCovInd,

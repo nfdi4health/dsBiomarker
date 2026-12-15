@@ -1,14 +1,14 @@
 #'
-#' @title Computes the association of microbiome data with covariates
-#' @description This function calls a custom version of the native R function IFAA from the IFAA package.
-#' @details internal function for microbiomeIFAAPooledDS and microbiomeMZILNPooled functions.
-#' @param data Needs update
-#' @param Mprefix Needs update
+#' @title Reports how sparse the microbiome data is
+#' @description Internal function of \code{int.Regulariz_MZILN} and \code{int.Regulariz_IFAA}: gives messages on the server on the share of zero reads and on taxa and samples without any reads.
+#' @details Adapted from the function \code{dataSparsCheck} of the IFAA package by Quran Wu and Zhigang Li
+#' (\doi{10.18129/B9.bioc.IFAA}).
+#' @param data the analysis data as prepared by \code{int.metaData}: one row per sample, the taxa and the covariates under their internal names
+#' @param Mprefix the prefix of the internal names of the taxa
+#' @return a list with the number of zero reads and their share in percent
 #' @importFrom Matrix colSums
 #' @importFrom Matrix rowSums
 #'
-
-
 
 int.dataSparsCheck <- function(data,
                            Mprefix) {
