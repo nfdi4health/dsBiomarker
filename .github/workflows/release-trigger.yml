@@ -26,14 +26,21 @@ jobs:
     if: github.head_ref == 'dev' && (github.event.action != 'labeled' || github.event.label.name == 'cran-hotfix')
     uses: nfdi4health/datashield-workflows/.github/workflows/r-cmd-check.yml@v1
     with:
-      # A server package runs on the studies' Linux servers: checked on ubuntu only.
-      os-list: '["ubuntu-latest"]'
-      r-version-list: '["release", "oldrel-1"]'
+      # The release is checked the way CRAN does: as-cran, on the three
+      # systems CRAN checks on, with the released R and R-devel (as on pull
+      # requests into dev). Notes are shown, not failed.
+      os-list: '["ubuntu-latest", "macos-latest", "windows-latest"]'
+      r-version-list: '["release", "devel"]'
+      as-cran: true
       # IFAA (Suggests, two tests compare with it) can't be installed for R
       # before 4.6: its release there imports HDCI, which left CRAN. It is
       # left out on those versions, and the two tests are skipped.
       extra-r-packages: 'IFAA=?ignore-before-r=4.6.0'
+      # several systems and a first run without cache take longer than 45
       timeout-minutes: 90
+      # no package binaries for R-devel on macOS: dependencies would be
+      # built from source, which fails on the runner (not on CRAN)
+      matrix-exclude: '[{"os": "macos-latest", "r-version": "devel"}]'
     secrets:
       codecov-token: ${{ secrets.CODECOV_TOKEN }}
 
