@@ -155,10 +155,16 @@ submission:
 
 Before a real submission:
 
-- **Checked on ubuntu only** (a server package runs on the studies' Linux
-  servers). CRAN checks on Windows and macOS too, and with R-devel: widen
-  `r-cmd-check.yml` and the check in `release-trigger.yml` (`os-list`,
-  `r-version-list`, `as-cran: true`) and get them green first.
+- ~~**Checked on ubuntu only**~~ (changed 2026-12-15, user: as dsAnalysis
+  and dsSupportClient). `r-cmd-check.yml` and the check in
+  `release-trigger.yml` now check the way CRAN does: `as-cran: true` on
+  ubuntu, macOS and windows, with the released R and R-devel (R-devel
+  only weekly, by hand and in the release check; macOS with R-devel left
+  out: no binaries there). The older R (`oldrel-1`) is no longer checked.
+  macOS only by hand and in the release check (user, 2026-12-15: about
+  a quarter of the macOS jobs got no runner from GitHub, which fails the
+  run); pull requests into `dev` and the weekly run check ubuntu and
+  windows.
 - **Licence:** the open question above (IFAA's code is `GPL-2`, this
   package `GPL-3`) must be settled before a submission.
 - **`cran-comments.md`** has placeholders for the check results and test
